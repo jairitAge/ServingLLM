@@ -133,6 +133,11 @@ def print_input_config(args):
     add("enable_sub_batch_interleaving", "Sub-batch interleaving", _yn)
     add("enable_attn_prediction", "Realtime attention prediction", _yn)
     add("prioritize_prefill",     "Prioritize prefill", _yn)
+    add(
+        "pd_low_ai_decode_threshold",
+        "PD low-AI decode threshold (FLOPs/byte)",
+        lambda x: "disabled" if x is None else str(x),
+    )
 
     add("link_bw",                "Link bandwidth (GB/s)")
     add("link_latency",           "Link latency (ns)")
