@@ -9,6 +9,7 @@ from .memory_model import *
 from .graph_generator import *
 from .trace_generator import *
 from .pim_model import *
+from .prefill_ai import prefill_arithmetic_intensity
 import numpy as np
 
 # class that shedules request of astra-sim
@@ -16,7 +17,8 @@ class Scheduler:
     def __init__(self, model, node_id, instance_id, max_batch, max_num_batched_tokens, 
                  npu_num, npu_group, npu_mem, cpu_mem, 
                  start_npu, pd_type, fp, block_size, req_num, 
-                 prioritize_prefill, enable_prefix_caching, enable_prefix_sharing, prefix_pool, prefix_storage, cxl_mem=0):
+                 prioritize_prefill, enable_prefix_caching, enable_prefix_sharing, prefix_pool, prefix_storage, cxl_mem=0,
+                 pd_low_ai_decode_redirect=False, pd_low_ai_threshold=10.0, redirect_router=None):
         # all time realated variables are in using tick (system tick)
         # LLMServingSim uses Orca, vLLM technique at deafult
         self.model = model
@@ -47,6 +49,11 @@ class Scheduler:
 
         # logger
         self.logger = get_logger(self.__class__, node_id=node_id, instance_id=instance_id)
+
+        self.fp_bits = fp
+        self.pd_low_ai_decode_redirect = pd_low_ai_decode_redirect
+        self.pd_low_ai_threshold = pd_low_ai_threshold
+        self.redirect_router = redirect_router
     
  
     def schedule(self, current, sys, batch_id=-1):
@@ -267,11 +274,39 @@ class Scheduler:
                     batch_len = len(batch_req) if len(batch_req) <= self.max_batch else self.max_batch
                     batch_req = batch_req[:batch_len]
         
-            for req in batch_req:
-                if req.is_init:
-                    self.memory.prefix_match(req)
-                    # self.memory.npu_lock_prefix(req)
-                    self.memory.lock_prefix(req, Device.NPU)
+            if (
+                self.pd_low_ai_decode_redirect
+                and self.redirect_router is not None
+                and self.pd_type == "prefill"
+            ):
+                kept = []
+                for req in batch_req:
+                    if req.is_init:
+                        self.memory.prefix_match(req)
+                        s_new = max(req.input - req.prefix_cache_hit, 1)
+                        ai = prefill_arithmetic_intensity(
+                            self.model,
+                            s_new,
+                            req.prefix_cache_hit,
+                            self.npu_num // self.npu_group,
+                            self.fp_bits,
+                        )
+                        if ai < self.pd_low_ai_threshold:
+                            self.redirect_router.redirect_init_to_decode(self, req)
+                            continue
+                    kept.append(req)
+                batch_req = kept
+                batch_len = len(batch_req)
+                if batch_len == 0:
+                    return None
+                for req in batch_req:
+                    if req.is_init:
+                        self.memory.lock_prefix(req, Device.NPU)
+            else:
+                for req in batch_req:
+                    if req.is_init:
+                        self.memory.prefix_match(req)
+                        self.memory.lock_prefix(req, Device.NPU)
             
             kv_size = 0
             evict_size = 0
