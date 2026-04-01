@@ -23,6 +23,22 @@ def prefill_arithmetic_intensity(
     if config.get("num_local_experts"):
         return float("inf")
 
+    # Keep the layer list aligned with trace generation / perf DB naming.
+    # These names are the same "layer_name" keys used in llm_profile perf tables.
+    _BLOCK_LAYER_SEQUENCE = (
+        "input_layernorm",
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "rope",
+        "attn",  # uses kv_len
+        "o_proj",
+        "post_layernorm",
+        "gate_proj",
+        "up_proj",
+        "down_proj",
+    )
+
     s_new = max(int(s_new), 1)
     hit_tokens = max(int(hit_tokens), 0)
     fp = max(fp_bits // 8, 1)
@@ -54,17 +70,11 @@ def prefill_arithmetic_intensity(
 
     acc_bytes("embedding", s_new)
     for _ in range(n_layer):
-        acc_bytes("input_layernorm", s_new)
-        acc_bytes("q_proj", s_new)
-        acc_bytes("k_proj", s_new)
-        acc_bytes("v_proj", s_new)
-        acc_bytes("rope", s_new)
-        acc_bytes("attn", s_new, hit_tokens)
-        acc_bytes("o_proj", s_new)
-        acc_bytes("post_layernorm", s_new)
-        acc_bytes("gate_proj", s_new)
-        acc_bytes("up_proj", s_new)
-        acc_bytes("down_proj", s_new)
+        for layer_name in _BLOCK_LAYER_SEQUENCE:
+            if layer_name == "attn":
+                acc_bytes(layer_name, s_new, hit_tokens)
+            else:
+                acc_bytes(layer_name, s_new)
     acc_bytes("final_layernorm", s_new)
     acc_bytes("lm_head", s_new)
 
