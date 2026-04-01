@@ -50,6 +50,25 @@ class Router:
             self.decode_schedulers[instance_id].add_decode(req)
             self.decode_rr_counter += 1
 
+    def redirect_init_to_decode(self, prefill_scheduler, req):
+        """
+        Remove an init-phase request from the prefill scheduler queue and append it
+        to a decode scheduler so prefill+decode run colocated on decode (no prefill
+        instance for this request).
+        """
+        if self.decode_instances <= 0:
+            return
+        rid = req.id
+        prefill_scheduler.request = [r for r in prefill_scheduler.request if r.id != rid]
+        instance_id = self.routing_fn(self.decode_rr_counter, self.decode_instances)
+        self.decode_schedulers[instance_id].request.append(req)
+        self.decode_rr_counter += 1
+        self.logger.info(
+            "Request #%d redirected to decode instance scheduler[%d] (low prefill AI)",
+            rid,
+            self.decode_schedulers[instance_id].instance_id,
+        )
+
     # generate request to each instance with routing policy
     def generate(self, path, enable_prefix_caching=False, is_init=True):
         path = f'../{path}'
