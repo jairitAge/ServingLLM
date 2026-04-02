@@ -23,7 +23,7 @@
 
 ## 新增命令行参数
 
-在 [main.py](ServingLLM/main.py) 中新增：
+在 [main.py](main.py) 中新增：
 
 - `--enable-cacheblend`
 - `--cacheblend-storage {None,CPU,CXL}`
@@ -34,21 +34,21 @@
 
 ### 新增文件
 
-- [blend_cache.py](ServingLLM/inference_serving/blend_cache.py)
+- [blend_cache.py](inference_serving/blend_cache.py)
   - 新增一个简单的精确 segment cache。
   - 使用 `LRU + lock_ref` 风格管理 chunk。
   - 负责 CacheBlend 的命中、插入、锁定、解锁、驱逐和统计。
 
 ### 修改文件
 
-- [main.py](ServingLLM/main.py)
+- [main.py](main.py)
   - 增加 CacheBlend 相关参数。
   - 将 CacheBlend 配置传入 `Scheduler` 和 `trace_generator`。
   - 增加 CacheBlend 统计输出。
   - 在模拟结束时释放 CacheBlend 缓存。
   - 第一阶段中限制 `prefix caching` 和 `cacheblend` 不能同时开启。
 
-- [request.py](ServingLLM/inference_serving/request.py)
+- [request.py](inference_serving/request.py)
   - 给 `Request` 增加 CacheBlend 字段：
     - `blend_segments`
     - `blend_hit_tokens`
@@ -62,11 +62,11 @@
     - `blend_storage_keys`
   - 给 `Batch` 增加 `blend_recompute` 字段。
 
-- [router.py](ServingLLM/inference_serving/router.py)
+- [router.py](inference_serving/router.py)
   - 数据集中如果存在 `blend_segments`，会透传到 `Request`。
   - 开启 CacheBlend 时，也会使用 `input_tok_ids` / `output_tok_ids`。
 
-- [memory_model.py](ServingLLM/inference_serving/memory_model.py)
+- [memory_model.py](inference_serving/memory_model.py)
   - 增加 CacheBlend 的 NPU cache 和可选 CPU/CXL cache。
   - 增加以下能力：
     - `blend_match`
@@ -88,7 +88,7 @@
     - load tokens
     - hit segments
 
-- [scheduler.py](ServingLLM/inference_serving/scheduler.py)
+- [scheduler.py](inference_serving/scheduler.py)
   - 新增 `schedule_with_cacheblend()`。
   - 在调度时做：
     - chunk 命中统计
@@ -97,14 +97,14 @@
     - chunk cache 写入与驱逐
   - 请求完成时将 chunk 回写到 CacheBlend cache。
 
-- [trace_generator.py](ServingLLM/inference_serving/trace_generator.py)
+- [trace_generator.py](inference_serving/trace_generator.py)
   - 新增 `enable_cacheblend` 参数传递。
   - 将有效 prefill 长度改成：
     - 原始长度
     - 减去 hit token
     - 再加回 recompute token
 
-- [utils.py](ServingLLM/inference_serving/utils.py)
+- [utils.py](inference_serving/utils.py)
   - 在输入配置打印中增加 CacheBlend 参数展示。
 
 ## 数据输入行为
