@@ -18,7 +18,8 @@ class Scheduler:
                  npu_num, npu_group, npu_mem, cpu_mem, 
                  start_npu, pd_type, fp, block_size, req_num, 
                  prioritize_prefill, enable_prefix_caching, enable_prefix_sharing, prefix_pool, prefix_storage, cxl_mem=0,
-                 pd_low_ai_decode_redirect=False, pd_low_ai_threshold=10.0, redirect_router=None):
+                 pd_low_ai_decode_redirect=False, pd_low_ai_threshold=10.0, redirect_router=None,
+                 enable_cacheblend=False, cacheblend_storage=None, cacheblend_recompute_ratio=0.15, cacheblend_chunk_size=256, blend_pool=None):
         # all time realated variables are in using tick (system tick)
         # LLMServingSim uses Orca, vLLM technique at deafult
         self.model = model
@@ -35,6 +36,10 @@ class Scheduler:
         self.enable_prefix_caching = enable_prefix_caching
         self.enable_prefix_sharing = enable_prefix_sharing
         self.prefix_storage = prefix_storage
+        self.enable_cacheblend = enable_cacheblend
+        self.cacheblend_storage = cacheblend_storage
+        self.cacheblend_recompute_ratio = cacheblend_recompute_ratio
+        self.cacheblend_chunk_size = cacheblend_chunk_size
         self.prioritize_prefill = prioritize_prefill
         # lists are sorted in arrival time manner
         self.request = [] # list of requests
@@ -45,7 +50,15 @@ class Scheduler:
         self.first_arrival_time = 0
 
         # memory model
-        self.memory = MemoryModel(model, instance_id, node_id, npu_num, npu_group, npu_mem, cpu_mem, block_size, fp, enable_prefix_caching, enable_prefix_sharing, prefix_pool, prefix_storage, cxl_mem)
+        self.memory = MemoryModel(
+            model, instance_id, node_id, npu_num, npu_group, npu_mem, cpu_mem, block_size, fp,
+            enable_prefix_caching, enable_prefix_sharing, prefix_pool, prefix_storage, cxl_mem,
+            enable_cacheblend=enable_cacheblend,
+            cacheblend_storage=cacheblend_storage,
+            cacheblend_recompute_ratio=cacheblend_recompute_ratio,
+            cacheblend_chunk_size=cacheblend_chunk_size,
+            blend_pool=blend_pool,
+        )
 
         # logger
         self.logger = get_logger(self.__class__, node_id=node_id, instance_id=instance_id)
@@ -59,6 +72,8 @@ class Scheduler:
     def schedule(self, current, sys, batch_id=-1):
         if self.enable_prefix_caching:
             return self.schedule_with_prefix(current, sys, batch_id)
+        elif self.enable_cacheblend:
+            return self.schedule_with_cacheblend(current, sys, batch_id)
         else:
             return self.schedule_base(current, sys, batch_id)
 
@@ -244,6 +259,206 @@ class Scheduler:
                         sys,
                     )
                     return batch
+
+    def schedule_with_cacheblend(self, current, sys, batch_id=-1):
+        if sys == self.start_npu:
+            if len(self.request) != 0 and self.request[0].arrival > current:
+                return None
+            if len(self.inflight) >= self.npu_group:
+                return None
+
+            batch_req = [req for req in self.request if req.arrival <= current]
+            batch_len = len(batch_req) if len(batch_req) <= self.max_batch else self.max_batch
+            if batch_len == 0:
+                return None
+            batch_req = batch_req[:batch_len]
+
+            if self.prioritize_prefill:
+                prefill_req = [req for req in batch_req if req.is_init]
+                if len(prefill_req) != 0:
+                    batch_req = prefill_req
+                    batch_len = len(batch_req) if len(batch_req) <= self.max_batch else self.max_batch
+                    batch_req = batch_req[:batch_len]
+
+            for req in batch_req:
+                if req.is_init:
+                    self.memory.blend_match(req)
+                    self.memory.lock_blend(req, Device.NPU)
+                    if self.cacheblend_storage is not None:
+                        self.memory.lock_blend(req, self.cacheblend_storage)
+
+            kv_size = 0
+            evict_size = 0
+            gen_req = [req for req in batch_req if not req.is_init]
+            temp_len = batch_len
+            total_usable_size = (self.memory.npu_mem - self.memory.npu_used) + self.memory.evictable_size(Device.NPU)
+
+            for i in range(batch_len, -1, -1):
+                kv_size = self.memory.get_block_kv(batch_req, i)
+                if total_usable_size >= kv_size:
+                    temp_len = i
+                    break
+
+            while temp_len == 0:
+                if len(gen_req) == 0:
+                    for req in batch_req:
+                        if req.is_init:
+                            self.memory.unlock_blend(req, Device.NPU)
+                            if self.cacheblend_storage is not None:
+                                self.memory.unlock_blend(req, self.cacheblend_storage)
+                            self.memory.erase_blend_info(req)
+                    return None
+
+                if gen_req[-1].evict:
+                    gen_req = gen_req[:-1]
+                    continue
+
+                evict_size += self.memory.get_evict_kv(gen_req[-1])
+                gen_req[-1].evict = True
+                self.logger.info("Eviction of the request #%d", gen_req[-1].id)
+                gen_req = gen_req[:-1]
+                self.memory.free(evict_size, Device.NPU)
+                self.memory.allocate(evict_size, Device.CPU)
+
+                if len(gen_req) < batch_len:
+                    batch_len = len(gen_req)
+
+                current_usable_size = (self.memory.npu_mem - self.memory.npu_used) + self.memory.evictable_size(Device.NPU)
+                for i in range(batch_len, -1, -1):
+                    kv_size = self.memory.get_block_kv(batch_req, i)
+                    if current_usable_size >= kv_size:
+                        temp_len = i
+                        break
+
+            for req in batch_req[temp_len:]:
+                if req.is_init:
+                    self.memory.unlock_blend(req, Device.NPU)
+                    if self.cacheblend_storage is not None:
+                        self.memory.unlock_blend(req, self.cacheblend_storage)
+                    self.memory.erase_blend_info(req)
+
+            batch_len = temp_len
+            batch_req = batch_req[:batch_len]
+
+            total_len_budget = 0
+            for req in batch_req:
+                if req.is_init:
+                    total_len_budget += self.memory.get_blend_effective_tokens(req)
+                else:
+                    total_len_budget += 1
+
+            while total_len_budget > self.max_num_batched_tokens:
+                if batch_req[-1].is_init:
+                    total_len_budget -= self.memory.get_blend_effective_tokens(batch_req[-1])
+                    self.memory.unlock_blend(batch_req[-1], Device.NPU)
+                    if self.cacheblend_storage is not None:
+                        self.memory.unlock_blend(batch_req[-1], self.cacheblend_storage)
+                    self.memory.erase_blend_info(batch_req[-1])
+                else:
+                    total_len_budget -= 1
+                batch_req = batch_req[:-1]
+                batch_len -= 1
+
+            kv_size = self.memory.get_block_kv(batch_req, batch_len)
+            evict_size = (kv_size - ((self.memory.npu_mem - self.memory.npu_used))) if kv_size > (self.memory.npu_mem - self.memory.npu_used) else 0
+            if evict_size > 0:
+                self.memory.evict_blend_cache(evict_size, Device.NPU)
+
+            evict_load_size = 0
+            blend_load_size = 0
+            for req in batch_req:
+                for i, req_ in enumerate(self.request):
+                    if req_.id == req.id:
+                        del self.request[i]
+                        break
+
+                if req.is_init:
+                    blend_load_size += req.blend_load_tokens * self.memory.get_kv(1)
+                    self.memory.record_blend_metrics(req)
+
+                if req.evict:
+                    evict_load_size += self.memory.get_evict_kv(req)
+                    req.evict = False
+                    self.logger.info("Loading the request #%d", req.id)
+
+            if evict_load_size > 0:
+                self.memory.free(evict_load_size, Device.CPU)
+
+            if self.cacheblend_storage is not None:
+                storage_insert_size = sum(
+                    self.memory.estimate_blend_insert_size(req, self.cacheblend_storage)
+                    for req in batch_req
+                    if req.is_init
+                )
+                storage_evict_size = max(0, storage_insert_size - self.memory.avail_size(self.cacheblend_storage))
+                if storage_evict_size > 0:
+                    self.memory.evict_blend_cache(storage_evict_size, self.cacheblend_storage)
+
+            total_len = 0
+            kv_len = 0
+            hit_len = 0
+            blend_recompute = 0
+            num_prefill = 0
+            num_decode = 0
+            q_list = []
+            k_list = []
+            prefill_q_list = []
+            prefill_k_list = []
+            decode_k_list = []
+
+            for req in batch_req:
+                if req.is_init:
+                    self.memory.cache_unfinished_blend(req, Device.NPU)
+                    if self.cacheblend_storage is not None:
+                        self.memory.cache_unfinished_blend(req, self.cacheblend_storage)
+                    total_len += req.input
+                    req.set_que_delay(current)
+                    hit_len += req.blend_hit_tokens
+                    blend_recompute += req.blend_recompute_tokens
+                    q_effective = self.memory.get_blend_effective_tokens(req)
+                    q_list.append(q_effective)
+                    num_prefill += 1
+                    prefill_q_list.append(q_effective)
+                    prefill_k_list.append(0)
+                else:
+                    total_len += 1
+                    q_list.append(1)
+                    num_decode += 1
+                    kv_len += req.input
+                    decode_k_list.append(req.input)
+                k_list.append(req.input)
+
+            batch = Batch(
+                self.get_batch_id(), self.model, total_len, kv_len, hit_len,
+                q_list, k_list, num_prefill, num_decode, prefill_q_list,
+                prefill_k_list, decode_k_list, current, kv_size,
+                evict_size, evict_load_size + blend_load_size, blend_recompute
+            )
+            batch.fired.append(sys)
+            batch.requests.extend(batch_req)
+            self.inflight.append(batch)
+            self.logger.info(
+                "Scheduling new CacheBlend batch #%d to NPU[%d]",
+                batch.batch_id,
+                sys,
+            )
+            return batch
+        else:
+            if len(self.inflight) == 0:
+                return None
+            batch = None
+            for b in self.inflight:
+                if b.batch_id == batch_id:
+                    batch = b
+            if batch is None or sys in batch.fired:
+                return None
+            batch.fired.append(sys)
+            self.logger.info(
+                "Scheduling existing CacheBlend batch #%d to NPU[%d]",
+                batch.batch_id,
+                sys,
+            )
+            return batch
     
     def schedule_with_prefix(self, current, sys, batch_id=-1):
         if sys == self.start_npu:
@@ -572,6 +787,10 @@ class Scheduler:
                     # remove kv cache here
                     if self.enable_prefix_caching:
                         self.memory.unlock_prefix(req, Device.NPU)
+                    elif self.enable_cacheblend:
+                        self.memory.unlock_blend(req, Device.NPU)
+                        if self.cacheblend_storage is not None:
+                            self.memory.unlock_blend(req, self.cacheblend_storage)
                     else:
                         kv_size = self.memory.get_evict_kv(req)
                         self.memory.free(kv_size, Device.NPU)
@@ -592,6 +811,10 @@ class Scheduler:
                     self.memory.cache_finished_req(req, Device.NPU) # insert happens here
                     if self.prefix_storage is not None:
                         self.memory.cache_finished_req(req, Device.CPU)
+                elif self.enable_cacheblend:
+                    self.memory.cache_finished_blend(req, Device.NPU)
+                    if self.cacheblend_storage is not None:
+                        self.memory.cache_finished_blend(req, self.cacheblend_storage)
                 else:
                     kv_size = self.memory.get_evict_kv(req)
                     self.memory.free(kv_size, Device.NPU)

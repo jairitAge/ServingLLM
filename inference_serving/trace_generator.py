@@ -39,7 +39,7 @@ logger = get_logger("TraceGenerator")
 # Wrapper function that creates trace for a instance
 def generate_trace(batch, hardware, npu_num, npu_group, pd_type=None, node_id=0, instance_id=0,
                     max_num_batched_tokens=2048, placement={}, block_mode_on=False, expert_routing_policy="RR",
-                    enable_prefix_caching=False, enable_attn_offloading=False, power_model=None, pim_model=None, enable_attn_prediction=False, enable_sub_batch_interleaving=False, fp=16):
+                    enable_prefix_caching=False, enable_cacheblend=False, enable_attn_offloading=False, power_model=None, pim_model=None, enable_attn_prediction=False, enable_sub_batch_interleaving=False, fp=16):
 
     model = batch.model
     config = get_config(model)
@@ -69,16 +69,16 @@ def generate_trace(batch, hardware, npu_num, npu_group, pd_type=None, node_id=0,
     # make trace
     if not enable_sub_batch_interleaving:
         _synthesize_trace(hardware, model, config, npu_num, npu_group, pd_type, node_id, instance_id, batch, max_len, output_path,
-                        placement, block_mode_on, gate, enable_prefix_caching, enable_attn_offloading, power_model, pim_model, enable_attn_prediction, fp)
+                        placement, block_mode_on, gate, enable_prefix_caching, enable_cacheblend, enable_attn_offloading, power_model, pim_model, enable_attn_prediction, fp)
     else:
         batches = _make_sub_batch(batch)
         if len(batches) < 2 or len(batches[0].requests) == 0 or len(batches[1].requests) == 0:
             # not enough requests to split, fall back to normal trace generation
             _synthesize_trace(hardware, model, config, npu_num, npu_group, pd_type, node_id, instance_id, batch, max_len, output_path,
-                        placement, block_mode_on, gate, enable_prefix_caching, enable_attn_offloading, power_model, pim_model, enable_attn_prediction, fp)
+                        placement, block_mode_on, gate, enable_prefix_caching, enable_cacheblend, enable_attn_offloading, power_model, pim_model, enable_attn_prediction, fp)
         else:
             _synthesize_interleaved_trace(hardware, model, config, npu_num, npu_group, pd_type, node_id, instance_id, batches, max_len, output_path,
-                        placement, block_mode_on, gate, enable_prefix_caching, enable_attn_offloading, power_model, pim_model, enable_attn_prediction, fp)
+                        placement, block_mode_on, gate, enable_prefix_caching, enable_cacheblend, enable_attn_offloading, power_model, pim_model, enable_attn_prediction, fp)
 
 
     with open(output_path, 'r') as f:
@@ -131,7 +131,7 @@ def generate_trace(batch, hardware, npu_num, npu_group, pd_type=None, node_id=0,
 
 # Generates trace for the batch
 def _synthesize_trace(hardware, model, config, npu_num, npu_group, pd_type, node_id, instance_id, batch, max_len, output_path,
-                     placement, block_mode_on, gate, enable_prefix_caching, enable_attn_offloading, power_model, pim_model, enable_attn_prediction, fp):
+                     placement, block_mode_on, gate, enable_prefix_caching, enable_cacheblend, enable_attn_offloading, power_model, pim_model, enable_attn_prediction, fp):
     
     n_embd = config['hidden_size']
     n_head = config['num_attention_heads']
@@ -162,6 +162,8 @@ def _synthesize_trace(hardware, model, config, npu_num, npu_group, pd_type, node
 
     if enable_prefix_caching:
         total_len = max(1, total_len - hit_len)
+    elif enable_cacheblend:
+        total_len = max(1, total_len - hit_len + batch.blend_recompute)
 
     # used for pim, only when enable_attn_offloading is True
     pim_config = None
@@ -539,7 +541,7 @@ def _synthesize_trace(hardware, model, config, npu_num, npu_group, pd_type, node
 
 # Generates trace for two sub-batches to maximize hardware utilization
 def _synthesize_interleaved_trace(hardware, model, config, npu_num, npu_group, pd_type, node_id, instance_id, batches, max_len, output_path,
-                     placement, block_mode_on, gate, enable_prefix_caching, enable_attn_offloading, power_model, pim_model, enable_attn_prediction, fp):
+                     placement, block_mode_on, gate, enable_prefix_caching, enable_cacheblend, enable_attn_offloading, power_model, pim_model, enable_attn_prediction, fp):
     
     num_hidden_layers = config['num_hidden_layers']
     n_embd = config['hidden_size']
@@ -579,6 +581,9 @@ def _synthesize_interleaved_trace(hardware, model, config, npu_num, npu_group, p
     if enable_prefix_caching:
         total_len_1 = max(1, total_len_1 - hit_len_1)
         total_len_2 = max(1, total_len_2 - hit_len_2)
+    elif enable_cacheblend:
+        total_len_1 = max(1, total_len_1 - hit_len_1 + batches[0].blend_recompute)
+        total_len_2 = max(1, total_len_2 - hit_len_2 + batches[1].blend_recompute)
 
     # used for pim, only when enable_attn_offloading is True
     pim_config = None

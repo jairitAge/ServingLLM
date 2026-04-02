@@ -42,6 +42,10 @@ def main():
     parser.add_argument('--enable-prefix-caching', action='store_true', help="enable prefix caching or not", default=False)
     parser.add_argument('--enable-prefix-sharing', action='store_true', help="enable prefix cache pooling in second-tier prefix storage side", default=False)
     parser.add_argument('--prefix-storage', type=str, choices=['None', 'CPU', 'CXL'], help='storage medium for second-tier prefix caching system', default='None')
+    parser.add_argument('--enable-cacheblend', action='store_true', help="enable first-stage CacheBlend simulation", default=False)
+    parser.add_argument('--cacheblend-storage', type=str, choices=['None', 'CPU', 'CXL'], help='storage medium for CacheBlend storage', default='None')
+    parser.add_argument('--cacheblend-recompute-ratio', type=float, help='fixed recompute ratio for CacheBlend hits', default=0.15)
+    parser.add_argument('--cacheblend-chunk-size', type=int, help='chunk size used for automatic CacheBlend segmentation', default=256)
     parser.add_argument('--enable-local-offloading', action='store_true', help="enable weight offloading to local (NPU) memory "
                         "(recommended to *disable* unless weight memory access is not counted in profiling)", default=False)
     parser.add_argument('--enable-attn-offloading', action='store_true', help="enable attention offloading to PIM", default=False)
@@ -85,11 +89,19 @@ def main():
     enable_prefix_caching=args.enable_prefix_caching
     enable_prefix_sharing=args.enable_prefix_sharing
     prefix_storage=args.prefix_storage
+    enable_cacheblend=args.enable_cacheblend
+    cacheblend_storage=args.cacheblend_storage
+    cacheblend_recompute_ratio=args.cacheblend_recompute_ratio
+    cacheblend_chunk_size=args.cacheblend_chunk_size
+    if enable_prefix_caching and enable_cacheblend:
+        raise RuntimeError("Prefix caching and CacheBlend are mutually exclusive in the first-stage implementation")
     enable_local_offloading=args.enable_local_offloading
     enable_attn_offloading=args.enable_attn_offloading
     enable_sub_batch_interleaving=args.enable_sub_batch_interleaving
     if not enable_attn_offloading and enable_sub_batch_interleaving:
         raise RuntimeError("Sub-batch interleaving requires attention offloading to be enabled")
+    if enable_cacheblend and enable_sub_batch_interleaving:
+        raise RuntimeError("CacheBlend is not supported together with sub-batch interleaving in the first-stage implementation")
     enable_attn_prediction=args.enable_attn_prediction
     if enable_attn_prediction:
         logger.warning(
@@ -156,6 +168,12 @@ def main():
         pool_device = Device.CPU
     elif prefix_storage == "CXL":
         pool_device = Device.CXL
+
+    cacheblend_pool_device = None
+    if cacheblend_storage == "CPU":
+        cacheblend_pool_device = Device.CPU
+    elif cacheblend_storage == "CXL":
+        cacheblend_pool_device = Device.CXL
 
     pd_low_ai_redirect = (
         args.pd_low_ai_decode_threshold is not None
@@ -227,6 +245,11 @@ def main():
             pd_low_ai_decode_redirect=pd_low_ai_redirect and instance.get("pd_type") == "prefill",
             pd_low_ai_threshold=pd_low_ai_threshold,
             redirect_router=None,
+            enable_cacheblend=enable_cacheblend,
+            cacheblend_storage=cacheblend_pool_device,
+            cacheblend_recompute_ratio=cacheblend_recompute_ratio,
+            cacheblend_chunk_size=cacheblend_chunk_size,
+            blend_pool=None,
         ))
 
     # Controller for astra-sim process communication
@@ -244,7 +267,7 @@ def main():
 
     # If there is no instance id, all requests are copied and added to each instance
     if dataset != None:
-        router.generate(dataset, enable_prefix_caching=enable_prefix_caching, is_init=is_init)
+        router.generate(dataset, enable_prefix_caching=enable_prefix_caching, enable_cacheblend=enable_cacheblend, is_init=is_init)
     else:
         # Manually adding request
         for i in range(16):      # seq_len, end_len, arrival_time, instance_id
@@ -347,7 +370,7 @@ def main():
                 instance = instances[instance_id]
                 generate_trace(new_req, instance["hardware"], instance["npu_num"], instance["npu_group"], instance["pd_type"], 
                                node_id, instance_id, max_num_batched_tokens, placement[instance_id], block_mode_on[instance_id],
-                               expert_routing_policy, enable_prefix_caching, enable_attn_offloading, power_model, pim_models[node_id], enable_attn_prediction, 
+                               expert_routing_policy, enable_prefix_caching, enable_cacheblend, enable_attn_offloading, power_model, pim_models[node_id], enable_attn_prediction, 
                                enable_sub_batch_interleaving, fp)
                 generate_graph(new_req, instance["hardware"], instance["npu_num"], node_id,
                                instance_id, inst2npu_mapping[instance_id], enable_local_offloading)
@@ -462,6 +485,7 @@ def main():
             if len(done_instance) == num_instances:
                 for inst_idx in range(num_instances):
                     schedulers[inst_idx].memory.free_prefix_cache()
+                    schedulers[inst_idx].memory.free_cacheblend()
                     schedulers[inst_idx].memory.free_weight()
                 
                     if not schedulers[inst_idx].memory.is_free():
@@ -492,6 +516,9 @@ def main():
     total_requested_tokens = 0
     total_npu_hit_tokens = 0
     total_cpu_hit_tokens = 0
+    total_blend_recompute_tokens = 0
+    total_blend_load_tokens = 0
+    total_blend_hit_segments = 0
     if enable_prefix_caching:
         for i in range(num_instances):
             (temp_npu_a, temp_npu_b), (temp_cpu_a, temp_cpu_b) = schedulers[i].memory.return_prefix_info()
@@ -506,6 +533,15 @@ def main():
             for pool in prefix_pools:
                 _, temp_cpu_b = pool.return_prefix_info()
                 total_cpu_hit_tokens += temp_cpu_b
+    elif enable_cacheblend:
+        for i in range(num_instances):
+            info = schedulers[i].memory.return_cacheblend_info()
+            total_requested_tokens += info["requested_tokens"]
+            total_npu_hit_tokens += info["npu_hit_tokens"]
+            total_cpu_hit_tokens += info["storage_hit_tokens"]
+            total_blend_recompute_tokens += info["recompute_tokens"]
+            total_blend_load_tokens += info["load_tokens"]
+            total_blend_hit_segments += info["hit_segments"]
     
     # This is total system's throughput
     total_latency = current/FREQ
@@ -536,6 +572,19 @@ def main():
             print(f"{prefix_storage} prefix hit prompt tokens:                                       {total_cpu_hit_tokens}")
             print(f"{prefix_storage} prefix hit ratio (%):                                           {(total_cpu_hit_tokens/total_requested_tokens)*100:.2f}")
         print(f"Total prefix hit ratio (%):                                         {((total_npu_hit_tokens+total_cpu_hit_tokens)/total_requested_tokens)*100:.2f}")
+        print(SINGLE_BAR)
+    elif enable_cacheblend:
+        print(magenta(center("CacheBlend Results")))
+        print(SINGLE_BAR)
+        print(f"Total requested prompt tokens:                                      {total_requested_tokens}")
+        print(f"NPU CacheBlend hit prompt tokens:                                   {total_npu_hit_tokens}")
+        if cacheblend_storage != "None":
+            print(f"{cacheblend_storage} CacheBlend hit prompt tokens:                                {total_cpu_hit_tokens}")
+        print(f"Total CacheBlend recompute tokens:                                  {total_blend_recompute_tokens}")
+        print(f"Total CacheBlend load tokens:                                       {total_blend_load_tokens}")
+        print(f"Total CacheBlend hit segments:                                      {total_blend_hit_segments}")
+        if total_requested_tokens > 0:
+            print(f"Total CacheBlend hit ratio (%):                                     {((total_npu_hit_tokens + total_cpu_hit_tokens)/total_requested_tokens)*100:.2f}")
         print(SINGLE_BAR)
     if power_modeling:
         print(magenta(center("Power Modeling Results")))

@@ -1,6 +1,6 @@
 # class that manages request of astra-sim
 class Request:
-    def __init__(self, id, model, input, output, arrival, instance_id, input_hash_ids=None, output_hash_ids=None, is_init=True):
+    def __init__(self, id, model, input, output, arrival, instance_id, input_hash_ids=None, output_hash_ids=None, blend_segments=None, is_init=True):
         self.id = id
         self.model = model
         self.input = input
@@ -21,6 +21,7 @@ class Request:
         # For prefix caching modeling
         self.input_hash_ids = input_hash_ids
         self.output_hash_ids = output_hash_ids
+        self.blend_segments = blend_segments
         self.prefix_cache_hit = 0
         self.npu_cache_hit = 0
         # self.cpu_cache_hit = 0
@@ -28,6 +29,17 @@ class Request:
         self.npu_last_node = None
         # self.cpu_last_node = None
         self.storage_last_node = None
+
+        # For CacheBlend modeling
+        self.blend_hit_tokens = 0
+        self.blend_recompute_tokens = 0
+        self.blend_uncached_tokens = 0
+        self.blend_load_tokens = 0
+        self.blend_npu_hit_tokens = 0
+        self.blend_storage_hit_tokens = 0
+        self.blend_hit_segments = 0
+        self.blend_npu_keys = []
+        self.blend_storage_keys = []
 
     # to print the request information
     def __str__(self):
@@ -61,7 +73,7 @@ class Request:
 
 # class that manages batch of astra-sim
 class Batch:
-    def __init__(self, batch_id, model, total_len, kv_len, hit_len, q_list, k_list, num_prefill, num_decode, prefill_q_list, prefill_k_list, decode_k_list, batch_time, kv_size, evict=0, load=0):
+    def __init__(self, batch_id, model, total_len, kv_len, hit_len, q_list, k_list, num_prefill, num_decode, prefill_q_list, prefill_k_list, decode_k_list, batch_time, kv_size, evict=0, load=0, blend_recompute=0):
         self.batch_id = batch_id
         self.model = model
         self.total_len = total_len
@@ -75,6 +87,7 @@ class Batch:
         self.kv_size = kv_size
         self.evict = evict
         self.load = load
+        self.blend_recompute = blend_recompute
         # for attn prediction
         self.q_list = q_list
         self.k_list = k_list

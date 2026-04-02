@@ -70,7 +70,7 @@ class Router:
         )
 
     # generate request to each instance with routing policy
-    def generate(self, path, enable_prefix_caching=False, is_init=True):
+    def generate(self, path, enable_prefix_caching=False, enable_cacheblend=False, is_init=True):
         path = f'../{path}'
         data = pd.read_json(path, lines=True)
 
@@ -80,11 +80,16 @@ class Router:
             input_length = int(row['input_toks'])
             output_length = int(row['input_toks']+row['output_toks'])
             arrival_time_ns = int(row['arrival_time_ns'])
-            if enable_prefix_caching:
+            input_hash_ids = None
+            output_hash_ids = None
+            if enable_prefix_caching or enable_cacheblend:
                 # using token ids as hash ids for simplicity
                 # change this to add your own hash function
                 input_hash_ids = row['input_tok_ids']
                 output_hash_ids = row['output_tok_ids']
+            blend_segments = None
+            if enable_cacheblend and 'blend_segments' in row and row['blend_segments'] is not None:
+                blend_segments = row['blend_segments']
 
             if index == 0:
                 # set first arrival time
@@ -96,8 +101,8 @@ class Router:
             if instance_id < 0 or instance_id >= self.prefill_instances:
                 raise ValueError(f"Invalid instance_id {instance_id}")
             
-            if enable_prefix_caching:
-                self.prefill_schedulers[instance_id].add_request([index, self.prefill_schedulers[instance_id].model, input_length, output_length, arrival_time_ns, instance_id, input_hash_ids, output_hash_ids], is_init=is_init)
+            if enable_prefix_caching or enable_cacheblend:
+                self.prefill_schedulers[instance_id].add_request([index, self.prefill_schedulers[instance_id].model, input_length, output_length, arrival_time_ns, instance_id, input_hash_ids, output_hash_ids, blend_segments], is_init=is_init)
             else:
                 self.prefill_schedulers[instance_id].add_request([index, self.prefill_schedulers[instance_id].model, input_length, output_length, arrival_time_ns, instance_id], is_init=is_init)
             self.prefill_rr_counter += 1
