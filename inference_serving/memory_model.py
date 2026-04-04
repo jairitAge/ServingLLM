@@ -550,6 +550,45 @@ class MemoryModel():
             if cache._make_key(segment["token_ids"]) not in existing
         )
 
+    def _ensure_space_for_blend_insert(self, device, added_bytes):
+        """Evict unlocked CacheBlend entries so allocate() for new inserts can succeed."""
+        if not self.enable_cacheblend or added_bytes <= 0:
+            return
+        if device == Device.NPU:
+            budget = self.npu_mem
+            get_used = lambda: self.npu_used
+            mem_name = "NPU"
+        elif device == Device.CPU:
+            if self.second_tier_blend_cache is None:
+                return
+            budget = self.cpu_mem
+            get_used = lambda: self.cpu_used
+            mem_name = "CPU"
+        elif device == Device.CXL:
+            budget = self.cxl_mem
+            get_used = lambda: self.cxl_used
+            mem_name = "CXL"
+        else:
+            return
+        while get_used() + added_bytes > budget:
+            shortage = int(get_used() + added_bytes - budget)
+            evictable = self.evictable_size(device)
+            if evictable == 0:
+                raise RuntimeError(
+                    f"[MemoryModel] [node_id={self.node_id},inst={self.instance_id}] {mem_name}: "
+                    f"CacheBlend insert needs {added_bytes / MB_TO_BYTE:.2f}MB but only "
+                    f"{(budget - get_used()) / MB_TO_BYTE:.2f}MB free and no evictable blend cache."
+                )
+            avail_before = budget - get_used()
+            self.evict_blend_cache(shortage, device)
+            avail_after = budget - get_used()
+            if avail_after <= avail_before:
+                raise RuntimeError(
+                    f"[MemoryModel] [node_id={self.node_id},inst={self.instance_id}] {mem_name}: "
+                    f"CacheBlend insert needs {added_bytes / MB_TO_BYTE:.2f}MB; "
+                    f"could not evict enough blend cache (shortage {shortage / MB_TO_BYTE:.2f}MB)."
+                )
+
     def cache_unfinished_blend(self, req, device):
         if not self.enable_cacheblend:
             return
@@ -563,6 +602,8 @@ class MemoryModel():
         if cache is None:
             return
         cache.unlock_keys(old_keys)
+        needed = self.estimate_blend_insert_size(req, device, include_output=False)
+        self._ensure_space_for_blend_insert(device, needed)
         added_bytes, keys = cache.insert_segments(segments)
         if added_bytes > 0:
             self.allocate(added_bytes, device)
@@ -585,6 +626,8 @@ class MemoryModel():
         if cache is None:
             return
         cache.unlock_keys(old_keys)
+        needed = self.estimate_blend_insert_size(req, device, include_output=True)
+        self._ensure_space_for_blend_insert(device, needed)
         added_bytes, _ = cache.insert_segments(segments)
         if added_bytes > 0:
             self.allocate(added_bytes, device)
@@ -621,13 +664,42 @@ class MemoryModel():
     def free_cacheblend(self):
         if not self.enable_cacheblend:
             return
+        # Evict from blend cache first, then free from npu_used (same order as evict_blend_cache).
+        # Cap free amount to (npu_used - weight) in case blend entry sizes drift from allocate().
         if self.npu_blend_cache.evictable_size() > 0:
-            self.free(self.npu_blend_cache.evictable_size(), Device.NPU)
-            self.npu_blend_cache.evict(self.npu_blend_cache.evictable_size())
+            need = self.npu_blend_cache.evictable_size()
+            freed_bytes, _ = self.npu_blend_cache.evict(need)
+            if freed_bytes > 0:
+                max_free = max(0, self.npu_used - self.weight)
+                actual_free = min(freed_bytes, max_free)
+                if actual_free > 0:
+                    self.free(actual_free, Device.NPU)
+                if freed_bytes > actual_free:
+                    self.logger.warning(
+                        "CacheBlend shutdown: evicted %d B from NPU blend cache but only %d B "
+                        "were tracked as non-weight NPU usage (accounting drift).",
+                        freed_bytes,
+                        actual_free,
+                    )
         if self.second_tier_blend_cache is not None and self.second_tier_blend_cache.evictable_size() > 0:
-            freed = self.second_tier_blend_cache.evictable_size()
-            self.free(freed, self.cacheblend_storage)
-            self.second_tier_blend_cache.evict(freed)
+            need = self.second_tier_blend_cache.evictable_size()
+            freed_bytes, _ = self.second_tier_blend_cache.evict(need)
+            if freed_bytes > 0:
+                if self.cacheblend_storage == Device.CPU:
+                    max_free = self.cpu_used
+                elif self.cacheblend_storage == Device.CXL:
+                    max_free = self.cxl_used
+                else:
+                    max_free = freed_bytes
+                actual_free = min(freed_bytes, max_free)
+                if actual_free > 0:
+                    self.free(actual_free, self.cacheblend_storage)
+                if freed_bytes > actual_free:
+                    self.logger.warning(
+                        "CacheBlend shutdown: evicted %d B from tier-2 blend cache but only %d B tracked.",
+                        freed_bytes,
+                        actual_free,
+                    )
 
     def return_cacheblend_info(self):
         if not self.enable_cacheblend:

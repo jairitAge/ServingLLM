@@ -72,6 +72,11 @@ class Router:
     # generate request to each instance with routing policy
     def generate(self, path, enable_prefix_caching=False, enable_cacheblend=False, is_init=True):
         path = f'../{path}'
+        # 新增调试代码
+        import os
+        print(f"读取的文件路径：{path}")
+        print(f"文件是否存在：{os.path.exists(path)}")
+        print(f"文件大小：{os.path.getsize(path) if os.path.exists(path) else 0} 字节")
         data = pd.read_json(path, lines=True)
 
         for index, row in data.iterrows():

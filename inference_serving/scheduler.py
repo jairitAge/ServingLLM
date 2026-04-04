@@ -812,6 +812,10 @@ class Scheduler:
                     if self.prefix_storage is not None:
                         self.memory.cache_finished_req(req, Device.CPU)
                 elif self.enable_cacheblend:
+                    # Release this request's KV before inserting finished segments into blend cache
+                    # (same as the non-CacheBlend branch below).
+                    kv_size = self.memory.get_evict_kv(req)
+                    self.memory.free(kv_size, Device.NPU)
                     self.memory.cache_finished_blend(req, Device.NPU)
                     if self.cacheblend_storage is not None:
                         self.memory.cache_finished_blend(req, self.cacheblend_storage)
