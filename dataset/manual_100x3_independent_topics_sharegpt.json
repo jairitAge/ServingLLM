@@ -1,0 +1,3002 @@
+[
+  {
+    "id": "manual_independent_0000",
+    "topic": "Intro to Python asyncio (session 1, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to Python asyncio (session 1, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to Python asyncio (session 1, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0001",
+    "topic": "Basics of REST API design (session 2, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of REST API design (session 2, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of REST API design (session 2, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0002",
+    "topic": "Applied HTTP caching (session 3, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied HTTP caching (session 3, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied HTTP caching (session 3, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0003",
+    "topic": "Theory of TCP congestion control (session 4, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of TCP congestion control (session 4, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of TCP congestion control (session 4, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0004",
+    "topic": "Practical notes on linear algebra (session 5, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on linear algebra (session 5, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on linear algebra (session 5, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0005",
+    "topic": "Intro to probability (session 6, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to probability (session 6, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to probability (session 6, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0006",
+    "topic": "Basics of statistics (session 7, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of statistics (session 7, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of statistics (session 7, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0007",
+    "topic": "Applied information theory (session 8, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied information theory (session 8, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied information theory (session 8, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0008",
+    "topic": "Theory of operating systems (session 9, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of operating systems (session 9, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of operating systems (session 9, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0009",
+    "topic": "Practical notes on virtual memory (session 10, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on virtual memory (session 10, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on virtual memory (session 10, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0010",
+    "topic": "Intro to database indexing (session 11, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to database indexing (session 11, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to database indexing (session 11, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0011",
+    "topic": "Basics of SQL query planning (session 12, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of SQL query planning (session 12, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of SQL query planning (session 12, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0012",
+    "topic": "Applied distributed consensus (session 13, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied distributed consensus (session 13, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied distributed consensus (session 13, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0013",
+    "topic": "Theory of vector clocks (session 14, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of vector clocks (session 14, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of vector clocks (session 14, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0014",
+    "topic": "Practical notes on GPU kernels (session 15, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on GPU kernels (session 15, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on GPU kernels (session 15, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0015",
+    "topic": "Intro to memory bandwidth (session 16, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to memory bandwidth (session 16, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to memory bandwidth (session 16, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0016",
+    "topic": "Basics of compiler optimizations (session 17, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of compiler optimizations (session 17, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of compiler optimizations (session 17, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0017",
+    "topic": "Applied regular expressions (session 18, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied regular expressions (session 18, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied regular expressions (session 18, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0018",
+    "topic": "Theory of graph algorithms (session 19, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of graph algorithms (session 19, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of graph algorithms (session 19, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0019",
+    "topic": "Practical notes on dynamic programming (session 20, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on dynamic programming (session 20, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on dynamic programming (session 20, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0020",
+    "topic": "Intro to numerical stability (session 21, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to numerical stability (session 21, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to numerical stability (session 21, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0021",
+    "topic": "Basics of floating point (session 22, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of floating point (session 22, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of floating point (session 22, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0022",
+    "topic": "Applied cryptographic hashing (session 23, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied cryptographic hashing (session 23, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied cryptographic hashing (session 23, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0023",
+    "topic": "Theory of TLS handshakes (session 24, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of TLS handshakes (session 24, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of TLS handshakes (session 24, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0024",
+    "topic": "Practical notes on container networking (session 25, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on container networking (session 25, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on container networking (session 25, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0025",
+    "topic": "Intro to Kubernetes scheduling (session 26, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to Kubernetes scheduling (session 26, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to Kubernetes scheduling (session 26, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0026",
+    "topic": "Basics of observability metrics (session 27, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of observability metrics (session 27, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of observability metrics (session 27, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0027",
+    "topic": "Applied log aggregation (session 28, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied log aggregation (session 28, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied log aggregation (session 28, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0028",
+    "topic": "Theory of tracing spans (session 29, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of tracing spans (session 29, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of tracing spans (session 29, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0029",
+    "topic": "Practical notes on load testing (session 30, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on load testing (session 30, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on load testing (session 30, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0030",
+    "topic": "Intro to queueing theory (session 31, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to queueing theory (session 31, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to queueing theory (session 31, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0031",
+    "topic": "Basics of Poisson processes (session 32, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of Poisson processes (session 32, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of Poisson processes (session 32, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0032",
+    "topic": "Applied sampling bias (session 33, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied sampling bias (session 33, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied sampling bias (session 33, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0033",
+    "topic": "Theory of experiment design (session 34, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of experiment design (session 34, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of experiment design (session 34, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0034",
+    "topic": "Practical notes on A/B testing pitfalls (session 35, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on A/B testing pitfalls (session 35, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on A/B testing pitfalls (session 35, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0035",
+    "topic": "Intro to causal inference (session 36, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to causal inference (session 36, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to causal inference (session 36, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0036",
+    "topic": "Basics of gradient descent (session 37, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of gradient descent (session 37, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of gradient descent (session 37, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0037",
+    "topic": "Applied backpropagation (session 38, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied backpropagation (session 38, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied backpropagation (session 38, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0038",
+    "topic": "Theory of transformer attention (session 39, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of transformer attention (session 39, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of transformer attention (session 39, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0039",
+    "topic": "Practical notes on tokenization tradeoffs (session 40, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on tokenization tradeoffs (session 40, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on tokenization tradeoffs (session 40, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0040",
+    "topic": "Intro to RAG retrieval (session 41, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to RAG retrieval (session 41, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to RAG retrieval (session 41, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0041",
+    "topic": "Basics of embedding drift (session 42, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of embedding drift (session 42, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of embedding drift (session 42, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0042",
+    "topic": "Applied evaluation metrics (session 43, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied evaluation metrics (session 43, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied evaluation metrics (session 43, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0043",
+    "topic": "Theory of hallucination mitigation (session 44, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of hallucination mitigation (session 44, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of hallucination mitigation (session 44, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0044",
+    "topic": "Practical notes on prompt injection defenses (session 45, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on prompt injection defenses (session 45, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on prompt injection defenses (session 45, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0045",
+    "topic": "Intro to structured outputs (session 46, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to structured outputs (session 46, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to structured outputs (session 46, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0046",
+    "topic": "Basics of tool calling patterns (session 47, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of tool calling patterns (session 47, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of tool calling patterns (session 47, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0047",
+    "topic": "Applied multi-agent coordination (session 48, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied multi-agent coordination (session 48, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied multi-agent coordination (session 48, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0048",
+    "topic": "Theory of state machines (session 49, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of state machines (session 49, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of state machines (session 49, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0049",
+    "topic": "Practical notes on property-based testing (session 50, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on property-based testing (session 50, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on property-based testing (session 50, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0050",
+    "topic": "Intro to fuzzing strategies (session 51, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to fuzzing strategies (session 51, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to fuzzing strategies (session 51, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0051",
+    "topic": "Basics of static analysis (session 52, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of static analysis (session 52, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of static analysis (session 52, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0052",
+    "topic": "Applied dependency management (session 53, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied dependency management (session 53, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied dependency management (session 53, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0053",
+    "topic": "Theory of semantic versioning (session 54, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of semantic versioning (session 54, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of semantic versioning (session 54, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0054",
+    "topic": "Practical notes on API backwards compatibility (session 55, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on API backwards compatibility (session 55, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on API backwards compatibility (session 55, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0055",
+    "topic": "Intro to error budgets (session 56, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to error budgets (session 56, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to error budgets (session 56, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0056",
+    "topic": "Basics of SLOs and SLIs (session 57, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of SLOs and SLIs (session 57, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of SLOs and SLIs (session 57, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0057",
+    "topic": "Applied incident response (session 58, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied incident response (session 58, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied incident response (session 58, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0058",
+    "topic": "Theory of postmortems (session 59, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of postmortems (session 59, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of postmortems (session 59, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0059",
+    "topic": "Practical notes on capacity planning (session 60, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on capacity planning (session 60, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on capacity planning (session 60, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0060",
+    "topic": "Intro to cost modeling (session 61, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to cost modeling (session 61, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to cost modeling (session 61, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0061",
+    "topic": "Basics of energy efficiency (session 62, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of energy efficiency (session 62, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of energy efficiency (session 62, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0062",
+    "topic": "Applied NLP preprocessing (session 63, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied NLP preprocessing (session 63, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied NLP preprocessing (session 63, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0063",
+    "topic": "Theory of speech features (session 64, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of speech features (session 64, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of speech features (session 64, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0064",
+    "topic": "Practical notes on computer vision pipelines (session 65, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on computer vision pipelines (session 65, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on computer vision pipelines (session 65, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0065",
+    "topic": "Intro to data labeling (session 66, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to data labeling (session 66, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to data labeling (session 66, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0066",
+    "topic": "Basics of active learning (session 67, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of active learning (session 67, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of active learning (session 67, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0067",
+    "topic": "Applied model compression (session 68, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied model compression (session 68, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied model compression (session 68, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0068",
+    "topic": "Theory of quantization (session 69, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of quantization (session 69, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of quantization (session 69, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0069",
+    "topic": "Practical notes on speculative decoding (session 70, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on speculative decoding (session 70, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on speculative decoding (session 70, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0070",
+    "topic": "Intro to KV-cache paging (session 71, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to KV-cache paging (session 71, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to KV-cache paging (session 71, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0071",
+    "topic": "Basics of prefix caching (session 72, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of prefix caching (session 72, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of prefix caching (session 72, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0072",
+    "topic": "Applied batching strategies (session 73, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied batching strategies (session 73, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied batching strategies (session 73, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0073",
+    "topic": "Theory of scheduling fairness (session 74, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of scheduling fairness (session 74, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of scheduling fairness (session 74, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0074",
+    "topic": "Practical notes on multi-tenant isolation (session 75, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on multi-tenant isolation (session 75, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on multi-tenant isolation (session 75, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0075",
+    "topic": "Intro to rate limiting (session 76, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to rate limiting (session 76, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to rate limiting (session 76, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0076",
+    "topic": "Basics of backpressure (session 77, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of backpressure (session 77, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of backpressure (session 77, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0077",
+    "topic": "Applied idempotency keys (session 78, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied idempotency keys (session 78, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied idempotency keys (session 78, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0078",
+    "topic": "Theory of exactly-once semantics (session 79, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of exactly-once semantics (session 79, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of exactly-once semantics (session 79, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0079",
+    "topic": "Practical notes on stream processing (session 80, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on stream processing (session 80, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on stream processing (session 80, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0080",
+    "topic": "Intro to windowed aggregations (session 81, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to windowed aggregations (session 81, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to windowed aggregations (session 81, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0081",
+    "topic": "Basics of CDC patterns (session 82, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of CDC patterns (session 82, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of CDC patterns (session 82, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0082",
+    "topic": "Applied schema evolution (session 83, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied schema evolution (session 83, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied schema evolution (session 83, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0083",
+    "topic": "Theory of data contracts (session 84, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of data contracts (session 84, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of data contracts (session 84, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0084",
+    "topic": "Practical notes on lakehouse tradeoffs (session 85, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on lakehouse tradeoffs (session 85, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on lakehouse tradeoffs (session 85, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0085",
+    "topic": "Intro to columnar storage (session 86, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to columnar storage (session 86, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to columnar storage (session 86, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0086",
+    "topic": "Basics of join algorithms (session 87, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of join algorithms (session 87, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of join algorithms (session 87, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0087",
+    "topic": "Applied index selectivity (session 88, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied index selectivity (session 88, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied index selectivity (session 88, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0088",
+    "topic": "Theory of transaction isolation (session 89, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of transaction isolation (session 89, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of transaction isolation (session 89, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0089",
+    "topic": "Practical notes on deadlock avoidance (session 90, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on deadlock avoidance (session 90, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on deadlock avoidance (session 90, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0090",
+    "topic": "Intro to leader election (session 91, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to leader election (session 91, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to leader election (session 91, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0091",
+    "topic": "Basics of gossip protocols (session 92, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of gossip protocols (session 92, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of gossip protocols (session 92, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0092",
+    "topic": "Applied CRDTs (session 93, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied CRDTs (session 93, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied CRDTs (session 93, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0093",
+    "topic": "Theory of conflict resolution (session 94, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of conflict resolution (session 94, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of conflict resolution (session 94, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0094",
+    "topic": "Practical notes on event sourcing (session 95, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on event sourcing (session 95, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on event sourcing (session 95, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0095",
+    "topic": "Intro to CQRS (session 96, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Intro to CQRS (session 96, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Intro to CQRS (session 96, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0096",
+    "topic": "Basics of domain modeling (session 97, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Basics of domain modeling (session 97, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Basics of domain modeling (session 97, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0097",
+    "topic": "Applied testing pyramid (session 98, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Applied testing pyramid (session 98, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Applied testing pyramid (session 98, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0098",
+    "topic": "Theory of contract tests (session 99, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Theory of contract tests (session 99, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Theory of contract tests (session 99, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  },
+  {
+    "id": "manual_independent_0099",
+    "topic": "Practical notes on feature flags (session 100, track 1)",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I am studying “Practical notes on feature flags (session 100, track 1)” as an independent topic. What is the single most important definition or mental model I should lock in first, and why does it matter?"
+      },
+      {
+        "from": "gpt",
+        "value": "For “Practical notes on feature flags (session 100, track 1)”, start by anchoring the core object of study: what is being optimized, measured, or preserved, and what are the main failure modes. That framing matters because it tells you what to validate in examples and what to monitor when you change assumptions."
+      },
+      {
+        "from": "human",
+        "value": "Give one concrete, small example (like a toy scenario or a minimal workflow) that illustrates that mental model for this topic, with clear inputs and outputs."
+      },
+      {
+        "from": "gpt",
+        "value": "Imagine a tiny end-to-end slice: you pick one representative input, walk it through two or three explicit steps, and state what becomes true at each step. Keep the example small so you can see where invariants hold and where they can break."
+      },
+      {
+        "from": "human",
+        "value": "What is one common mistake beginners make here, and what simple habit prevents it when working on this topic in practice?"
+      },
+      {
+        "from": "gpt",
+        "value": "A common mistake is optimizing or generalizing before you have a tight baseline and clear success criteria. A simple habit is to write down assumptions, then add a quick check (test, metric, or trace) that would fail early if an assumption is wrong."
+      }
+    ]
+  }
+]

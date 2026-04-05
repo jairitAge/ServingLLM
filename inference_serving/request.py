@@ -1,6 +1,19 @@
 # class that manages request of astra-sim
 class Request:
-    def __init__(self, id, model, input, output, arrival, instance_id, input_hash_ids=None, output_hash_ids=None, blend_segments=None, is_init=True):
+    def __init__(
+        self,
+        id,
+        model,
+        input,
+        output,
+        arrival,
+        instance_id,
+        input_hash_ids=None,
+        output_hash_ids=None,
+        blend_segments=None,
+        turn_in_session=0,
+        is_init=True,
+    ):
         self.id = id
         self.model = model
         self.input = input
@@ -22,6 +35,8 @@ class Request:
         self.input_hash_ids = input_hash_ids
         self.output_hash_ids = output_hash_ids
         self.blend_segments = blend_segments
+        # Multi-turn: turn 0 = first user message in a session; >=1 = "new dialogue" (100% CacheBlend hit + recompute-only in sim)
+        self.turn_in_session = int(turn_in_session) if turn_in_session is not None else 0
         self.prefix_cache_hit = 0
         self.npu_cache_hit = 0
         # self.cpu_cache_hit = 0
@@ -96,3 +111,5 @@ class Batch:
         self.prefill_q_list = prefill_q_list
         self.prefill_k_list = prefill_k_list
         self.decode_k_list = decode_k_list
+        # Sum of per-request effective prefill GEMM lengths (set by scheduler when prefix/CacheBlend applies)
+        self.effective_gemm_len = None

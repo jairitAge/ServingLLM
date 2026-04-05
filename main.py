@@ -93,8 +93,6 @@ def main():
     cacheblend_storage=args.cacheblend_storage
     cacheblend_recompute_ratio=args.cacheblend_recompute_ratio
     cacheblend_chunk_size=args.cacheblend_chunk_size
-    if enable_prefix_caching and enable_cacheblend:
-        raise RuntimeError("Prefix caching and CacheBlend are mutually exclusive in the first-stage implementation")
     enable_local_offloading=args.enable_local_offloading
     enable_attn_offloading=args.enable_attn_offloading
     enable_sub_batch_interleaving=args.enable_sub_batch_interleaving

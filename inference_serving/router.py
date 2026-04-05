@@ -95,6 +95,9 @@ class Router:
             blend_segments = None
             if enable_cacheblend and 'blend_segments' in row and row['blend_segments'] is not None:
                 blend_segments = row['blend_segments']
+            turn_in_session = 0
+            if 'turn_in_session' in row and row['turn_in_session'] is not None:
+                turn_in_session = int(row['turn_in_session'])
 
             if index == 0:
                 # set first arrival time
@@ -107,7 +110,21 @@ class Router:
                 raise ValueError(f"Invalid instance_id {instance_id}")
             
             if enable_prefix_caching or enable_cacheblend:
-                self.prefill_schedulers[instance_id].add_request([index, self.prefill_schedulers[instance_id].model, input_length, output_length, arrival_time_ns, instance_id, input_hash_ids, output_hash_ids, blend_segments], is_init=is_init)
+                self.prefill_schedulers[instance_id].add_request(
+                    [
+                        index,
+                        self.prefill_schedulers[instance_id].model,
+                        input_length,
+                        output_length,
+                        arrival_time_ns,
+                        instance_id,
+                        input_hash_ids,
+                        output_hash_ids,
+                        blend_segments,
+                        turn_in_session,
+                    ],
+                    is_init=is_init,
+                )
             else:
                 self.prefill_schedulers[instance_id].add_request([index, self.prefill_schedulers[instance_id].model, input_length, output_length, arrival_time_ns, instance_id], is_init=is_init)
             self.prefill_rr_counter += 1

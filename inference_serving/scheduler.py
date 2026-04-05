@@ -70,12 +70,13 @@ class Scheduler:
     
  
     def schedule(self, current, sys, batch_id=-1):
+        if self.enable_prefix_caching and self.enable_cacheblend:
+            return self.schedule_with_prefix(current, sys, batch_id)
         if self.enable_prefix_caching:
             return self.schedule_with_prefix(current, sys, batch_id)
-        elif self.enable_cacheblend:
+        if self.enable_cacheblend:
             return self.schedule_with_cacheblend(current, sys, batch_id)
-        else:
-            return self.schedule_base(current, sys, batch_id)
+        return self.schedule_base(current, sys, batch_id)
 
     # batch the request scheduling method
     def schedule_base(self, current, sys, batch_id=-1):
@@ -225,6 +226,7 @@ class Scheduler:
             # make batch, output doesn't matter here!! always one iteration
             # batch is also 1
             batch = Batch(self.get_batch_id(), self.model, total_len, kv_len, hit_len, q_list, k_list, num_prefill, num_decode, prefill_q_list, prefill_k_list, decode_k_list, current, kv_size, evict_size, load_size)
+            batch.effective_gemm_len = sum(q_list)
             # add alredy fired system
             batch.fired.append(sys)
             batch.requests.extend(batch_req)
@@ -259,8 +261,9 @@ class Scheduler:
                         sys,
                     )
                     return batch
-
+    
     def schedule_with_cacheblend(self, current, sys, batch_id=-1):
+        """CacheBlend-only path (no prefix radix): analytical 100%% hit + recompute ratio on turn_in_session>=1."""
         if sys == self.start_npu:
             if len(self.request) != 0 and self.request[0].arrival > current:
                 return None
@@ -273,6 +276,10 @@ class Scheduler:
                 return None
             batch_req = batch_req[:batch_len]
 
+            kv_size = 0
+            evict_size = 0
+            gen_req = [req for req in batch_req if not req.is_init]
+
             if self.prioritize_prefill:
                 prefill_req = [req for req in batch_req if req.is_init]
                 if len(prefill_req) != 0:
@@ -283,19 +290,11 @@ class Scheduler:
             for req in batch_req:
                 if req.is_init:
                     self.memory.blend_match(req)
-                    self.memory.lock_blend(req, Device.NPU)
-                    if self.cacheblend_storage is not None:
-                        self.memory.lock_blend(req, self.cacheblend_storage)
 
-            kv_size = 0
-            evict_size = 0
-            gen_req = [req for req in batch_req if not req.is_init]
             temp_len = batch_len
-            total_usable_size = (self.memory.npu_mem - self.memory.npu_used) + self.memory.evictable_size(Device.NPU)
-
             for i in range(batch_len, -1, -1):
                 kv_size = self.memory.get_block_kv(batch_req, i)
-                if total_usable_size >= kv_size:
+                if self.memory.is_avail(kv_size, Device.NPU):
                     temp_len = i
                     break
 
@@ -303,9 +302,6 @@ class Scheduler:
                 if len(gen_req) == 0:
                     for req in batch_req:
                         if req.is_init:
-                            self.memory.unlock_blend(req, Device.NPU)
-                            if self.cacheblend_storage is not None:
-                                self.memory.unlock_blend(req, self.cacheblend_storage)
                             self.memory.erase_blend_info(req)
                     return None
 
@@ -323,49 +319,33 @@ class Scheduler:
                 if len(gen_req) < batch_len:
                     batch_len = len(gen_req)
 
-                current_usable_size = (self.memory.npu_mem - self.memory.npu_used) + self.memory.evictable_size(Device.NPU)
                 for i in range(batch_len, -1, -1):
                     kv_size = self.memory.get_block_kv(batch_req, i)
-                    if current_usable_size >= kv_size:
+                    if self.memory.is_avail(kv_size, Device.NPU):
                         temp_len = i
                         break
-
-            for req in batch_req[temp_len:]:
-                if req.is_init:
-                    self.memory.unlock_blend(req, Device.NPU)
-                    if self.cacheblend_storage is not None:
-                        self.memory.unlock_blend(req, self.cacheblend_storage)
-                    self.memory.erase_blend_info(req)
 
             batch_len = temp_len
             batch_req = batch_req[:batch_len]
 
-            total_len_budget = 0
+            total_budget = 0
             for req in batch_req:
                 if req.is_init:
-                    total_len_budget += self.memory.get_blend_effective_tokens(req)
+                    total_budget += self.memory.get_prefill_budget_tokens(req)
                 else:
-                    total_len_budget += 1
+                    total_budget += 1
 
-            while total_len_budget > self.max_num_batched_tokens:
+            while total_budget > self.max_num_batched_tokens:
                 if batch_req[-1].is_init:
-                    total_len_budget -= self.memory.get_blend_effective_tokens(batch_req[-1])
-                    self.memory.unlock_blend(batch_req[-1], Device.NPU)
-                    if self.cacheblend_storage is not None:
-                        self.memory.unlock_blend(batch_req[-1], self.cacheblend_storage)
+                    total_budget -= self.memory.get_prefill_budget_tokens(batch_req[-1])
                     self.memory.erase_blend_info(batch_req[-1])
                 else:
-                    total_len_budget -= 1
+                    total_budget -= 1
                 batch_req = batch_req[:-1]
                 batch_len -= 1
 
             kv_size = self.memory.get_block_kv(batch_req, batch_len)
-            evict_size = (kv_size - ((self.memory.npu_mem - self.memory.npu_used))) if kv_size > (self.memory.npu_mem - self.memory.npu_used) else 0
-            if evict_size > 0:
-                self.memory.evict_blend_cache(evict_size, Device.NPU)
-
-            evict_load_size = 0
-            blend_load_size = 0
+            load_size = 0
             for req in batch_req:
                 for i, req_ in enumerate(self.request):
                     if req_.id == req.id:
@@ -373,26 +353,17 @@ class Scheduler:
                         break
 
                 if req.is_init:
-                    blend_load_size += req.blend_load_tokens * self.memory.get_kv(1)
                     self.memory.record_blend_metrics(req)
 
                 if req.evict:
-                    evict_load_size += self.memory.get_evict_kv(req)
+                    load_size += self.memory.get_evict_kv(req)
                     req.evict = False
                     self.logger.info("Loading the request #%d", req.id)
 
-            if evict_load_size > 0:
-                self.memory.free(evict_load_size, Device.CPU)
-
-            if self.cacheblend_storage is not None:
-                storage_insert_size = sum(
-                    self.memory.estimate_blend_insert_size(req, self.cacheblend_storage)
-                    for req in batch_req
-                    if req.is_init
-                )
-                storage_evict_size = max(0, storage_insert_size - self.memory.avail_size(self.cacheblend_storage))
-                if storage_evict_size > 0:
-                    self.memory.evict_blend_cache(storage_evict_size, self.cacheblend_storage)
+            if kv_size > 0:
+                self.memory.allocate(kv_size, Device.NPU)
+            if load_size > 0:
+                self.memory.free(load_size, Device.CPU)
 
             total_len = 0
             kv_len = 0
@@ -408,17 +379,14 @@ class Scheduler:
 
             for req in batch_req:
                 if req.is_init:
-                    self.memory.cache_unfinished_blend(req, Device.NPU)
-                    if self.cacheblend_storage is not None:
-                        self.memory.cache_unfinished_blend(req, self.cacheblend_storage)
                     total_len += req.input
                     req.set_que_delay(current)
                     hit_len += req.blend_hit_tokens
                     blend_recompute += req.blend_recompute_tokens
-                    q_effective = self.memory.get_blend_effective_tokens(req)
-                    q_list.append(q_effective)
+                    qe = self.memory.get_prefill_budget_tokens(req)
+                    q_list.append(qe)
                     num_prefill += 1
-                    prefill_q_list.append(q_effective)
+                    prefill_q_list.append(qe)
                     prefill_k_list.append(0)
                 else:
                     total_len += 1
@@ -431,9 +399,9 @@ class Scheduler:
             batch = Batch(
                 self.get_batch_id(), self.model, total_len, kv_len, hit_len,
                 q_list, k_list, num_prefill, num_decode, prefill_q_list,
-                prefill_k_list, decode_k_list, current, kv_size,
-                evict_size, evict_load_size + blend_load_size, blend_recompute
+                prefill_k_list, decode_k_list, current, kv_size, evict_size, load_size, blend_recompute
             )
+            batch.effective_gemm_len = sum(q_list)
             batch.fired.append(sys)
             batch.requests.extend(batch_req)
             self.inflight.append(batch)
@@ -443,23 +411,22 @@ class Scheduler:
                 sys,
             )
             return batch
-        else:
-            if len(self.inflight) == 0:
-                return None
-            batch = None
-            for b in self.inflight:
-                if b.batch_id == batch_id:
-                    batch = b
-            if batch is None or sys in batch.fired:
-                return None
-            batch.fired.append(sys)
-            self.logger.info(
-                "Scheduling existing CacheBlend batch #%d to NPU[%d]",
-                batch.batch_id,
-                sys,
-            )
-            return batch
-    
+        if len(self.inflight) == 0:
+            return None
+        batch = None
+        for b in self.inflight:
+            if b.batch_id == batch_id:
+                batch = b
+        if batch is None or sys in batch.fired:
+            return None
+        batch.fired.append(sys)
+        self.logger.info(
+            "Scheduling existing CacheBlend batch #%d to NPU[%d]",
+            batch.batch_id,
+            sys,
+        )
+        return batch
+
     def schedule_with_prefix(self, current, sys, batch_id=-1):
         if sys == self.start_npu:
             # nothing to batch return None
@@ -517,11 +484,19 @@ class Scheduler:
                 for req in batch_req:
                     if req.is_init:
                         self.memory.lock_prefix(req, Device.NPU)
+                if self.enable_cacheblend:
+                    for req in batch_req:
+                        if req.is_init:
+                            self.memory.blend_match(req)
             else:
                 for req in batch_req:
                     if req.is_init:
                         self.memory.prefix_match(req)
                         self.memory.lock_prefix(req, Device.NPU)
+                if self.enable_cacheblend:
+                    for req in batch_req:
+                        if req.is_init:
+                            self.memory.blend_match(req)
             
             kv_size = 0
             evict_size = 0
@@ -588,13 +563,23 @@ class Scheduler:
             total_len = 0
             for req in batch_req:
                 if req.is_init:
-                    total_len += req.input
+                    total_len += (
+                        self.memory.get_prefill_budget_tokens(req)
+                        if self.enable_cacheblend
+                        else req.input
+                    )
                 else:
                     total_len += 1
 
             while total_len > self.max_num_batched_tokens:
                 if batch_req[-1].is_init:
-                    total_len -= batch_req[-1].input
+                    total_len -= (
+                        self.memory.get_prefill_budget_tokens(batch_req[-1])
+                        if self.enable_cacheblend
+                        else batch_req[-1].input
+                    )
+                    if self.enable_cacheblend:
+                        self.memory.erase_blend_info(batch_req[-1])
                 else:
                     total_len -= 1
                 
@@ -673,9 +658,14 @@ class Scheduler:
                     req.set_que_delay(current)
                     if self.enable_prefix_caching and req.prefix_cache_hit > 0:
                         hit_len += req.prefix_cache_hit
-                    q_list.append(max(req.input - req.prefix_cache_hit, 1))
+                    if self.enable_cacheblend:
+                        qe = self.memory.get_prefill_budget_tokens(req)
+                        self.memory.record_blend_metrics(req)
+                    else:
+                        qe = max(req.input - req.prefix_cache_hit, 1)
+                    q_list.append(qe)
                     num_prefill += 1
-                    prefill_q_list.append(max(req.input - req.prefix_cache_hit, 1))
+                    prefill_q_list.append(qe)
                     prefill_k_list.append(0)
                 else:
                     total_len += 1    
@@ -694,7 +684,17 @@ class Scheduler:
             # For debugging
             # self.memory.npu_prefix_cache.pretty_print()
             # self.memory.npu_prefix_cache.print_prefix_info()
-            batch = Batch(self.get_batch_id(), self.model, total_len, kv_len, hit_len, q_list, k_list, num_prefill, num_decode, prefill_q_list, prefill_k_list, decode_k_list, current, kv_size, evict_size, evict_load_size + prefix_load_size)
+            blend_recompute_sum = (
+                sum(req.blend_recompute_tokens for req in batch_req if req.is_init)
+                if self.enable_cacheblend
+                else 0
+            )
+            batch = Batch(
+                self.get_batch_id(), self.model, total_len, kv_len, hit_len, q_list, k_list,
+                num_prefill, num_decode, prefill_q_list, prefill_k_list, decode_k_list,
+                current, kv_size, evict_size, evict_load_size + prefix_load_size, blend_recompute_sum,
+            )
+            batch.effective_gemm_len = sum(q_list)
             # add alredy fired system
             batch.fired.append(sys)
             batch.requests.extend(batch_req)
@@ -787,10 +787,6 @@ class Scheduler:
                     # remove kv cache here
                     if self.enable_prefix_caching:
                         self.memory.unlock_prefix(req, Device.NPU)
-                    elif self.enable_cacheblend:
-                        self.memory.unlock_blend(req, Device.NPU)
-                        if self.cacheblend_storage is not None:
-                            self.memory.unlock_blend(req, self.cacheblend_storage)
                     else:
                         kv_size = self.memory.get_evict_kv(req)
                         self.memory.free(kv_size, Device.NPU)
@@ -811,14 +807,6 @@ class Scheduler:
                     self.memory.cache_finished_req(req, Device.NPU) # insert happens here
                     if self.prefix_storage is not None:
                         self.memory.cache_finished_req(req, Device.CPU)
-                elif self.enable_cacheblend:
-                    # Release this request's KV before inserting finished segments into blend cache
-                    # (same as the non-CacheBlend branch below).
-                    kv_size = self.memory.get_evict_kv(req)
-                    self.memory.free(kv_size, Device.NPU)
-                    self.memory.cache_finished_blend(req, Device.NPU)
-                    if self.cacheblend_storage is not None:
-                        self.memory.cache_finished_blend(req, self.cacheblend_storage)
                 else:
                     kv_size = self.memory.get_evict_kv(req)
                     self.memory.free(kv_size, Device.NPU)

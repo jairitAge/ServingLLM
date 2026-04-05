@@ -160,7 +160,9 @@ def _synthesize_trace(hardware, model, config, npu_num, npu_group, pd_type, node
     lm_head_len = len(batch.requests)
     req_ids = [req.id for req in batch.requests]
 
-    if enable_prefix_caching:
+    if getattr(batch, "effective_gemm_len", None) is not None:
+        total_len = max(1, int(batch.effective_gemm_len))
+    elif enable_prefix_caching:
         total_len = max(1, total_len - hit_len)
     elif enable_cacheblend:
         total_len = max(1, total_len - hit_len + batch.blend_recompute)
@@ -578,7 +580,10 @@ def _synthesize_interleaved_trace(hardware, model, config, npu_num, npu_group, p
     req_ids_1 = [req.id for req in batches[0].requests]
     req_ids_2 = [req.id for req in batches[1].requests]
 
-    if enable_prefix_caching:
+    if getattr(batches[0], "effective_gemm_len", None) is not None:
+        total_len_1 = max(1, int(batches[0].effective_gemm_len))
+        total_len_2 = max(1, int(batches[1].effective_gemm_len))
+    elif enable_prefix_caching:
         total_len_1 = max(1, total_len_1 - hit_len_1)
         total_len_2 = max(1, total_len_2 - hit_len_2)
     elif enable_cacheblend:

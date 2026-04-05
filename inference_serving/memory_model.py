@@ -1,7 +1,6 @@
 import os, threading
 from .utils import get_config
 from .radix_tree import *
-from .blend_cache import BlendCache
 import logging
 from enum import Enum
 
@@ -89,44 +88,16 @@ class MemoryModel():
                                                     kv_size=(one_token_kv_size * self.npu_num),
                                                     enable_kv_cache_events=True,
                                                     )
-        elif enable_cacheblend:
-            one_token_kv_size = self.get_kv(1)
-            self.mem_for_kv = self.npu_mem - self.weight
-            self.npu_blend_cache = BlendCache(
-                device='NPU',
-                node_id=self.node_id,
-                instance_id=self.instance_id,
-                capacity=self.mem_for_kv,
-                kv_size=one_token_kv_size,
-            )
-            if cacheblend_storage is not None:
-                if enable_prefix_sharing and blend_pool is not None:
-                    self.second_tier_blend_cache = blend_pool
-                else:
-                    if cacheblend_storage == Device.CPU:
-                        capacity = self.cpu_mem
-                        device = 'CPU'
-                    elif cacheblend_storage == Device.CXL:
-                        capacity = self.cxl_mem
-                        device = 'CXL'
-                    else:
-                        raise RuntimeError(f"Device {cacheblend_storage} is currently not supported as a CacheBlend storage tier")
-                    self.second_tier_blend_cache = BlendCache(
-                        device=device,
-                        node_id=self.node_id,
-                        instance_id=self.instance_id,
-                        capacity=capacity,
-                        kv_size=(one_token_kv_size * self.npu_num),
-                    )
-            else:
-                self.second_tier_blend_cache = None
+        if enable_cacheblend:
+            # Analytical CacheBlend: no chunk KV store; multi-turn turns (turn_in_session>=1) are modeled as
+            # 100% reuse of tokens after prefix with only cacheblend_recompute_ratio recomputed.
             self.cacheblend_requested_tokens = 0
             self.cacheblend_npu_hit_tokens = 0
             self.cacheblend_storage_hit_tokens = 0
             self.cacheblend_recompute_total = 0
             self.cacheblend_load_total = 0
             self.cacheblend_hit_segments = 0
-                
+
         # Hash id -> token length for corresponding prefix cache block
         self._npu_cache_hashtolen = {}
         self._cpu_cache_hashtolen = {}
@@ -219,7 +190,7 @@ class MemoryModel():
                 if self.enable_prefix_caching:
                     needed = max(0, batch_req[i].input - getattr(batch_req[i], 'npu_cache_hit', 0))
                 elif self.enable_cacheblend and batch_req[i].is_init:
-                    needed = self.get_blend_resident_tokens(batch_req[i])
+                    needed = batch_req[i].input
                 else:
                     needed = batch_req[i].input
                 num_blocks = needed // self.block_size + 1 # it includes kv_cache that will be generated in current iteration
@@ -239,7 +210,7 @@ class MemoryModel():
         if self.enable_prefix_caching:
             needed = max(0, req.input - getattr(req, 'npu_cache_hit', 0))
         elif self.enable_cacheblend and req.is_init:
-            needed = self.get_blend_resident_tokens(req)
+            needed = req.input
         else:
             needed = req.input
         num_blocks = (needed-1) // self.block_size + 1
@@ -295,7 +266,7 @@ class MemoryModel():
                 )
                 self.cpu_used += size
         elif device == Device.CXL:
-            if self.enable_cacheblend:
+            if self.enable_cacheblend and not self.enable_prefix_caching:
                 if self.cxl_used + size > self.cxl_mem:
                     raise RuntimeError(
                         f"[MemoryModel] [node_id={self.node_id},inst={self.instance_id}] CXL: tried to load {size / MB_TO_BYTE:.2f}MB but only {(self.cxl_mem - self.cxl_used) / MB_TO_BYTE:.2f}MB is available."
@@ -337,7 +308,7 @@ class MemoryModel():
                 )
                 self.cpu_used -= size
         elif device == Device.CXL:
-            if self.enable_cacheblend:
+            if self.enable_cacheblend and not self.enable_prefix_caching:
                 if self.cxl_used - size < 0:
                     raise RuntimeError(
                         f"[MemoryModel] [node_id={self.node_id},inst={self.instance_id}] CXL: tried to free {size / MB_TO_BYTE:.2f}MB but only {self.cxl_used / MB_TO_BYTE:.2f}MB is used."
@@ -363,7 +334,7 @@ class MemoryModel():
                 else:
                     return False 
         elif device == Device.CXL:
-            if self.enable_cacheblend:
+            if self.enable_cacheblend and not self.enable_prefix_caching:
                 return self.cxl_mem - self.cxl_used >= size
             return self.second_tier_prefix_cache.is_avail(size)
         else:
@@ -386,7 +357,7 @@ class MemoryModel():
                 else:
                     return 0
         elif device == Device.CXL:
-            if self.enable_cacheblend:
+            if self.enable_cacheblend and not self.enable_prefix_caching:
                 return max(size - (self.cxl_mem - self.cxl_used), 0)
             return self.second_tier_prefix_cache.need_size(size)
         else:
@@ -400,11 +371,10 @@ class MemoryModel():
                 return self.npu_prefix_cache.avail_size() * self._bytes_per_token
             elif device == Device.CPU or device == Device.CXL:
                 return self.second_tier_prefix_cache.avail_size() * self._bytes_per_token
-        elif self.enable_cacheblend:
+        if self.enable_cacheblend and not self.enable_prefix_caching:
             if device == Device.NPU:
-                return self.npu_blend_cache.avail_size()
-            elif (device == Device.CPU or device == Device.CXL) and self.second_tier_blend_cache is not None:
-                return self.second_tier_blend_cache.avail_size()
+                return max(0, self.npu_mem - self.npu_used)
+            return 0
         raise RuntimeError(f"[MemoryModel] [node_id={self.node_id},inst={self.instance_id}] Trying to get available size of prefix/cacheblend cache in unsupported device {device}")
     
     # -------------------- Prefix Cache Management --------------------
@@ -425,85 +395,50 @@ class MemoryModel():
                 return self.npu_prefix_cache.evictable_size() * self._bytes_per_token
             elif device == Device.CPU or device == Device.CXL:
                 return self.second_tier_prefix_cache.evictable_size() * self._bytes_per_token
-        elif self.enable_cacheblend:
-            if device == Device.NPU:
-                return self.npu_blend_cache.evictable_size()
-            elif (device == Device.CPU or device == Device.CXL) and self.second_tier_blend_cache is not None:
-                return self.second_tier_blend_cache.evictable_size()
+        if self.enable_cacheblend and not self.enable_prefix_caching:
+            return 0
         raise RuntimeError(f"[MemoryModel] [node_id={self.node_id},inst={self.instance_id}] Trying to get evictable size of prefix/cacheblend cache in unsupported device {device}")
 
-    def _segment_sequence(self, token_ids):
-        if token_ids is None:
-            return []
-        size = max(int(self.cacheblend_chunk_size), 1)
-        segments = []
-        for start in range(0, len(token_ids), size):
-            chunk = token_ids[start:start + size]
-            if not chunk:
-                continue
-            segments.append({
-                "start": start,
-                "end": start + len(chunk),
-                "token_ids": chunk,
-            })
-        return segments
-
-    def _get_blend_segments(self, req, include_output=False):
-        if include_output:
-            tokens = (getattr(req, "input_hash_ids", None) or []) + (getattr(req, "output_hash_ids", None) or [])
-            if tokens:
-                return self._segment_sequence(tokens[:-1] if len(tokens) > 1 else tokens)
-            return []
-
-        if getattr(req, "blend_segments", None):
-            return req.blend_segments
-
-        tokens = getattr(req, "input_hash_ids", None)
-        if tokens is None:
-            return []
-        return self._segment_sequence(tokens[:req.input])
+    def get_prefill_budget_tokens(self, req):
+        """Effective prefill GEMM tokens (prefix + optional CacheBlend on continuation turns)."""
+        if not req.is_init:
+            return 1
+        ph = getattr(req, "prefix_cache_hit", 0) if self.enable_prefix_caching else 0
+        after_prefix = max(1, req.input - ph)
+        if self.enable_cacheblend and getattr(req, "turn_in_session", 0) >= 1:
+            return max(1, int(round(after_prefix * self.cacheblend_recompute_ratio)))
+        return after_prefix
 
     def get_blend_effective_tokens(self, req):
         if not self.enable_cacheblend or not req.is_init:
             return req.input
         return max(1, req.blend_uncached_tokens + req.blend_recompute_tokens)
 
-    def get_blend_resident_tokens(self, req):
-        if not self.enable_cacheblend or not req.is_init:
-            return req.input
-        return max(1, req.blend_uncached_tokens + req.blend_recompute_tokens + req.blend_storage_hit_tokens)
-
     def blend_match(self, req):
-        if not self.enable_cacheblend:
+        if not self.enable_cacheblend or not req.is_init:
             return
-
-        segments = self._get_blend_segments(req)
-        if not segments:
+        self.erase_blend_info(req)
+        if getattr(req, "turn_in_session", 0) < 1:
             req.blend_uncached_tokens = req.input
+            req.blend_recompute_tokens = 0
             return
-
-        npu_hits, _ = self.npu_blend_cache.match_segments(segments)
-        npu_hit_keys = {hit["key"] for hit in npu_hits}
-        npu_hit_tokens = sum(hit["tokens"] for hit in npu_hits)
-        storage_hits = []
-        storage_hit_tokens = 0
-        if self.second_tier_blend_cache is not None:
-            raw_storage_hits, _ = self.second_tier_blend_cache.match_segments(segments)
-            storage_hits = [hit for hit in raw_storage_hits if hit["key"] not in npu_hit_keys]
-            storage_hit_tokens = sum(hit["tokens"] for hit in storage_hits)
-
-        req.blend_npu_keys = [hit["key"] for hit in npu_hits]
-        req.blend_storage_keys = [hit["key"] for hit in storage_hits]
-        req.blend_npu_hit_tokens = npu_hit_tokens
-        req.blend_storage_hit_tokens = storage_hit_tokens
-        req.blend_hit_tokens = npu_hit_tokens + storage_hit_tokens
-        req.blend_hit_segments = len(npu_hits) + len(storage_hits)
+        ph = getattr(req, "prefix_cache_hit", 0) if self.enable_prefix_caching else 0
+        after_prefix = max(0, req.input - ph)
+        if after_prefix <= 0:
+            req.blend_uncached_tokens = 0
+            req.blend_recompute_tokens = 0
+            req.blend_hit_tokens = 0
+            return
+        req.blend_hit_tokens = after_prefix
+        req.blend_npu_hit_tokens = after_prefix
+        req.blend_storage_hit_tokens = 0
         req.blend_recompute_tokens = min(
-            req.blend_hit_tokens,
-            int(round(req.blend_hit_tokens * self.cacheblend_recompute_ratio))
+            after_prefix,
+            max(1, int(round(after_prefix * self.cacheblend_recompute_ratio))),
         )
-        req.blend_uncached_tokens = max(0, req.input - req.blend_hit_tokens)
-        req.blend_load_tokens = storage_hit_tokens
+        req.blend_uncached_tokens = 0
+        req.blend_load_tokens = 0
+        req.blend_hit_segments = 1
 
     def record_blend_metrics(self, req):
         if not self.enable_cacheblend or not req.is_init:
@@ -516,137 +451,22 @@ class MemoryModel():
         self.cacheblend_hit_segments += req.blend_hit_segments
 
     def lock_blend(self, req, device):
-        if not self.enable_cacheblend:
-            return
-        if device == Device.NPU and req.blend_npu_keys:
-            self.npu_blend_cache.lock_keys(req.blend_npu_keys)
-        elif (device == Device.CPU or device == Device.CXL) and self.second_tier_blend_cache is not None and req.blend_storage_keys:
-            self.second_tier_blend_cache.lock_keys(req.blend_storage_keys)
+        return
 
     def unlock_blend(self, req, device):
-        if not self.enable_cacheblend:
-            return
-        if device == Device.NPU and req.blend_npu_keys:
-            self.npu_blend_cache.unlock_keys(req.blend_npu_keys)
-            req.blend_npu_keys = []
-        elif (device == Device.CPU or device == Device.CXL) and self.second_tier_blend_cache is not None and req.blend_storage_keys:
-            self.second_tier_blend_cache.unlock_keys(req.blend_storage_keys)
-            req.blend_storage_keys = []
+        return
 
     def estimate_blend_insert_size(self, req, device, include_output=False):
-        if not self.enable_cacheblend:
-            return 0
-        segments = self._get_blend_segments(req, include_output=include_output)
-        if device == Device.NPU:
-            cache = self.npu_blend_cache
-        else:
-            cache = self.second_tier_blend_cache
-        if cache is None:
-            return 0
-        existing = set(cache.entries.keys())
-        return sum(
-            len(segment["token_ids"]) * cache.kv_size
-            for segment in segments
-            if cache._make_key(segment["token_ids"]) not in existing
-        )
-
-    def _ensure_space_for_blend_insert(self, device, added_bytes):
-        """Evict unlocked CacheBlend entries so allocate() for new inserts can succeed."""
-        if not self.enable_cacheblend or added_bytes <= 0:
-            return
-        if device == Device.NPU:
-            budget = self.npu_mem
-            get_used = lambda: self.npu_used
-            mem_name = "NPU"
-        elif device == Device.CPU:
-            if self.second_tier_blend_cache is None:
-                return
-            budget = self.cpu_mem
-            get_used = lambda: self.cpu_used
-            mem_name = "CPU"
-        elif device == Device.CXL:
-            budget = self.cxl_mem
-            get_used = lambda: self.cxl_used
-            mem_name = "CXL"
-        else:
-            return
-        while get_used() + added_bytes > budget:
-            shortage = int(get_used() + added_bytes - budget)
-            evictable = self.evictable_size(device)
-            if evictable == 0:
-                raise RuntimeError(
-                    f"[MemoryModel] [node_id={self.node_id},inst={self.instance_id}] {mem_name}: "
-                    f"CacheBlend insert needs {added_bytes / MB_TO_BYTE:.2f}MB but only "
-                    f"{(budget - get_used()) / MB_TO_BYTE:.2f}MB free and no evictable blend cache."
-                )
-            avail_before = budget - get_used()
-            self.evict_blend_cache(shortage, device)
-            avail_after = budget - get_used()
-            if avail_after <= avail_before:
-                raise RuntimeError(
-                    f"[MemoryModel] [node_id={self.node_id},inst={self.instance_id}] {mem_name}: "
-                    f"CacheBlend insert needs {added_bytes / MB_TO_BYTE:.2f}MB; "
-                    f"could not evict enough blend cache (shortage {shortage / MB_TO_BYTE:.2f}MB)."
-                )
+        return 0
 
     def cache_unfinished_blend(self, req, device):
-        if not self.enable_cacheblend:
-            return
-        segments = self._get_blend_segments(req)
-        if device == Device.NPU:
-            cache = self.npu_blend_cache
-            old_keys = list(req.blend_npu_keys)
-        else:
-            cache = self.second_tier_blend_cache
-            old_keys = list(req.blend_storage_keys)
-        if cache is None:
-            return
-        cache.unlock_keys(old_keys)
-        needed = self.estimate_blend_insert_size(req, device, include_output=False)
-        self._ensure_space_for_blend_insert(device, needed)
-        added_bytes, keys = cache.insert_segments(segments)
-        if added_bytes > 0:
-            self.allocate(added_bytes, device)
-        cache.lock_keys(keys)
-        if device == Device.NPU:
-            req.blend_npu_keys = keys
-        else:
-            req.blend_storage_keys = keys
+        return
 
     def cache_finished_blend(self, req, device):
-        if not self.enable_cacheblend:
-            return
-        segments = self._get_blend_segments(req, include_output=True)
-        if device == Device.NPU:
-            cache = self.npu_blend_cache
-            old_keys = list(req.blend_npu_keys)
-        else:
-            cache = self.second_tier_blend_cache
-            old_keys = list(req.blend_storage_keys)
-        if cache is None:
-            return
-        cache.unlock_keys(old_keys)
-        needed = self.estimate_blend_insert_size(req, device, include_output=True)
-        self._ensure_space_for_blend_insert(device, needed)
-        added_bytes, _ = cache.insert_segments(segments)
-        if added_bytes > 0:
-            self.allocate(added_bytes, device)
-        if device == Device.NPU:
-            req.blend_npu_keys = []
-        else:
-            req.blend_storage_keys = []
+        return
 
     def evict_blend_cache(self, bytes_needed, device):
-        if not self.enable_cacheblend or bytes_needed <= 0:
-            return
-        if device == Device.NPU:
-            freed_bytes, _ = self.npu_blend_cache.evict(bytes_needed)
-        else:
-            if self.second_tier_blend_cache is None:
-                return
-            freed_bytes, _ = self.second_tier_blend_cache.evict(bytes_needed)
-        if freed_bytes > 0:
-            self.free(freed_bytes, device)
+        return
 
     def erase_blend_info(self, req):
         if not self.enable_cacheblend:
@@ -662,44 +482,7 @@ class MemoryModel():
         req.blend_storage_keys = []
 
     def free_cacheblend(self):
-        if not self.enable_cacheblend:
-            return
-        # Evict from blend cache first, then free from npu_used (same order as evict_blend_cache).
-        # Cap free amount to (npu_used - weight) in case blend entry sizes drift from allocate().
-        if self.npu_blend_cache.evictable_size() > 0:
-            need = self.npu_blend_cache.evictable_size()
-            freed_bytes, _ = self.npu_blend_cache.evict(need)
-            if freed_bytes > 0:
-                max_free = max(0, self.npu_used - self.weight)
-                actual_free = min(freed_bytes, max_free)
-                if actual_free > 0:
-                    self.free(actual_free, Device.NPU)
-                if freed_bytes > actual_free:
-                    self.logger.warning(
-                        "CacheBlend shutdown: evicted %d B from NPU blend cache but only %d B "
-                        "were tracked as non-weight NPU usage (accounting drift).",
-                        freed_bytes,
-                        actual_free,
-                    )
-        if self.second_tier_blend_cache is not None and self.second_tier_blend_cache.evictable_size() > 0:
-            need = self.second_tier_blend_cache.evictable_size()
-            freed_bytes, _ = self.second_tier_blend_cache.evict(need)
-            if freed_bytes > 0:
-                if self.cacheblend_storage == Device.CPU:
-                    max_free = self.cpu_used
-                elif self.cacheblend_storage == Device.CXL:
-                    max_free = self.cxl_used
-                else:
-                    max_free = freed_bytes
-                actual_free = min(freed_bytes, max_free)
-                if actual_free > 0:
-                    self.free(actual_free, self.cacheblend_storage)
-                if freed_bytes > actual_free:
-                    self.logger.warning(
-                        "CacheBlend shutdown: evicted %d B from tier-2 blend cache but only %d B tracked.",
-                        freed_bytes,
-                        actual_free,
-                    )
+        return
 
     def return_cacheblend_info(self):
         if not self.enable_cacheblend:
