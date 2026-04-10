@@ -684,6 +684,7 @@ class Scheduler:
             # For debugging
             # self.memory.npu_prefix_cache.pretty_print()
             # self.memory.npu_prefix_cache.print_prefix_info()
+            # self.memory.npu_prefix_cache.print_tree_shape()
             blend_recompute_sum = (
                 sum(req.blend_recompute_tokens for req in batch_req if req.is_init)
                 if self.enable_cacheblend

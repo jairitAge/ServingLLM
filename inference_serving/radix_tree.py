@@ -322,6 +322,53 @@ class RadixCache():
         self._print_helper(self.root_node, 0)
         print(f"#tokens: {self.total_size()}")
 
+    def _count_tree_nodes(self, node: Optional[TreeNode] = None) -> int:
+        if node is None:
+            node = self.root_node
+        n = 1
+        for c in node.children.values():
+            n += self._count_tree_nodes(c)
+        return n
+
+    def print_tree_shape(self, *, key_preview: int = 0) -> None:
+        """按物理 TreeNode 打印树形，便于调试（与 :meth:`pretty_print` 不同，不合并单孩子链）。
+
+        每一行对应 radix 树里的**一个节点**：
+        ``tokens`` = ``len(node.key)``（该节点存的 hash token 数），
+        ``children`` = 直接子节点个数，``lock_ref`` = 引用锁。
+
+        Parameters
+        ----------
+        key_preview:
+            大于 0 时，在各行末尾追加该节点 key 的前若干个整数（输出会很长）。
+        """
+
+        def walk(node: TreeNode, prefix: str, is_last: bool, is_root: bool) -> None:
+            ntok = len(node.key) if node.key else 0
+            nch = len(node.children)
+            if is_root:
+                arm = ""
+                next_prefix = ""
+            else:
+                arm = "└── " if is_last else "├── "
+                next_prefix = prefix + ("    " if is_last else "│   ")
+            seg = f"[id={node.id} tokens={ntok} lock_ref={node.lock_ref} children={nch}]"
+            if key_preview > 0 and node.key:
+                head = node.key[:key_preview]
+                more = "..." if len(node.key) > key_preview else ""
+                seg += f" key_head={list(head)}{more}"
+            print(f"{prefix}{arm}{seg}")
+            children = list(node.children.values())
+            for i, ch in enumerate(children):
+                walk(ch, next_prefix, i == len(children) - 1, False)
+
+        n_nodes = self._count_tree_nodes()
+        print(
+            f"[RadixCache device={self.device}] physical_nodes={n_nodes} "
+            f"total_tokens_in_tree={self.total_size()}"
+        )
+        walk(self.root_node, "", True, True)
+
     def evict(self, num_tokens: int):
 
         leaves = self._collect_leaves()
