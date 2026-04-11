@@ -51,16 +51,12 @@ def main():
     parser.add_argument('--enable-attn-offloading', action='store_true', help="enable attention offloading to PIM", default=False)
     parser.add_argument('--enable-sub-batch-interleaving', action='store_true', help="enable sub-batch interleaving for better resource utilization", default=False)
     parser.add_argument('--enable-attn-prediction', action='store_true', help="enable realtime attention prediction", default=False)
+    parser.add_argument('--enable-pd-balance', action='store_true', help="balance P/D node load: route low Tp/Td init requests to decode prefill", default=False)
+    parser.add_argument('--pd-balance-window-ns', type=int, default=0,
+                        help="only requests with arrival_time_ns <= first_arrival+W enter the partition (0=all loaded requests)")
+    parser.add_argument('--pd-balance-max-partition-requests', type=int, default=0,
+                        help="only the first K requests by arrival order enter the partition (0=no cap)")
     parser.add_argument('--prioritize-prefill', action='store_true', help="prioritize prefill", default=False)
-    parser.add_argument(
-        '--pd-low-ai-decode-threshold',
-        type=float,
-        default=None,
-        help="With P/D separation + prefix caching + prefix sharing: if prefill arithmetic "
-        "intensity (FLOPs per NPU memory byte for the effective prefill span) is below this "
-        "value, admit the request on a decode instance instead of a prefill instance. "
-        "Omit to disable (default).",
-    )
     parser.add_argument('--block-size', type=int, help='kv cache block size unit of tokens', default=16)
     parser.add_argument('--dataset', type=str, help='dataset path', default=None)
     parser.add_argument('--output', type=str, help='output path', default=None)
@@ -105,6 +101,9 @@ def main():
         logger.warning(
             "Realtime attention prediction is enabled. This may slow down the simulation."
         )
+    enable_pd_balance = args.enable_pd_balance
+    pd_balance_window_ns = args.pd_balance_window_ns
+    pd_balance_max_partition_requests = args.pd_balance_max_partition_requests
     prioritize_prefill=args.prioritize_prefill
     dataset=args.dataset
     output_file=args.output
@@ -173,20 +172,6 @@ def main():
     elif cacheblend_storage == "CXL":
         cacheblend_pool_device = Device.CXL
 
-    pd_low_ai_redirect = (
-        args.pd_low_ai_decode_threshold is not None
-        and len(prefill_instance) > 0
-        and len(decode_instance) > 0
-        and enable_prefix_caching
-        and enable_prefix_sharing
-        and prefix_storage != "None"
-    )
-    pd_low_ai_threshold = (
-        args.pd_low_ai_decode_threshold
-        if args.pd_low_ai_decode_threshold is not None
-        else 10.0
-    )
-
     if enable_prefix_caching and enable_prefix_sharing and prefix_storage != 'None':
         num_prefix_pool = num_nodes
         # make prefix pool objects based on num_prefix_pool
@@ -240,9 +225,6 @@ def main():
             instance["npu_num"], instance["npu_group"], instance["npu_mem"]["mem_size"], cpu_mem_size[instance["node_id"]],
             inst2npu_mapping[instance_id], instance["pd_type"], fp, block_size, num_req, 
             prioritize_prefill, enable_prefix_caching, enable_prefix_sharing, prefix_pool, pool_device, cxl_mem,
-            pd_low_ai_decode_redirect=pd_low_ai_redirect and instance.get("pd_type") == "prefill",
-            pd_low_ai_threshold=pd_low_ai_threshold,
-            redirect_router=None,
             enable_cacheblend=enable_cacheblend,
             cacheblend_storage=cacheblend_pool_device,
             cacheblend_recompute_ratio=cacheblend_recompute_ratio,
@@ -254,9 +236,34 @@ def main():
     controller = Controller(total_npu)
     # Global Request Router
     router = Router(num_instances, schedulers, num_req, request_routing_policy)
-    for s in schedulers:
-        if getattr(s, "pd_low_ai_decode_redirect", False):
-            s.redirect_router = router
+
+    pd_balance_ctx = None
+    if enable_pd_balance:
+        if enable_attn_offloading:
+            logger.warning("PD balance is disabled when attention offloading is enabled.")
+        elif len(prefill_instance) == 0 or len(decode_instance) == 0:
+            logger.warning("PD balance requires at least one prefill and one decode instance; disabled.")
+        else:
+            pi = instances[prefill_instance[0]]
+            di = instances[decode_instance[0]]
+            def _opt_peak_tflops(inst):
+                v = inst.get("peak_tflops_fp16")
+                return float(v) if v is not None else None
+
+            pd_balance_ctx = {
+                "prefill_hw": pi["hardware"],
+                "decode_hw": di["hardware"],
+                "prefill_tp": pi["npu_num"] // pi["npu_group"],
+                "decode_tp": di["npu_num"] // di["npu_group"],
+                "prefill_mem_bw_gbps": float(pi["npu_mem"]["mem_bw"]),
+                "decode_mem_bw_gbps": float(di["npu_mem"]["mem_bw"]),
+                "prefill_peak_tflops_fp16": _opt_peak_tflops(pi),
+                "decode_peak_tflops_fp16": _opt_peak_tflops(di),
+                "fp_bits": fp,
+                "block_size": block_size,
+                "pd_balance_window_ns": int(pd_balance_window_ns),
+                "pd_balance_max_partition_requests": int(pd_balance_max_partition_requests),
+            }
     # Power Modeling if enabled
     if power_modeling:
         power_model = PowerModel(power_configs)
@@ -265,7 +272,14 @@ def main():
 
     # If there is no instance id, all requests are copied and added to each instance
     if dataset != None:
-        router.generate(dataset, enable_prefix_caching=enable_prefix_caching, enable_cacheblend=enable_cacheblend, is_init=is_init)
+        router.generate(
+            dataset,
+            enable_prefix_caching=enable_prefix_caching,
+            enable_cacheblend=enable_cacheblend,
+            is_init=is_init,
+            enable_pd_balance=enable_pd_balance and pd_balance_ctx is not None,
+            pd_balance_ctx=pd_balance_ctx,
+        )
     else:
         # Manually adding request
         for i in range(16):      # seq_len, end_len, arrival_time, instance_id

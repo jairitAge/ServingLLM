@@ -534,7 +534,10 @@ class MemoryModel():
 
         if device == Device.NPU:
             new_last_node = self.npu_prefix_cache.cache_unfinished_req(req)
-            self.npu_prefix_cache.dec_lock_ref(req.npu_last_node)
+            # PD disaggregation: prefill instance unlock_prefix clears npu_last_node before
+            # transfer; decode instance never ran prefix_match for is_init=False — no old node.
+            if req.npu_last_node is not None:
+                self.npu_prefix_cache.dec_lock_ref(req.npu_last_node)
             self.npu_prefix_cache.inc_lock_ref(new_last_node)
             req.npu_last_node = new_last_node
             if self.logger.isEnabledFor(logging.DEBUG):
@@ -558,7 +561,8 @@ class MemoryModel():
         
         if device == Device.NPU:
             self.npu_prefix_cache.cache_finished_req(req)
-            self.npu_prefix_cache.dec_lock_ref(req.npu_last_node)
+            if req.npu_last_node is not None:
+                self.npu_prefix_cache.dec_lock_ref(req.npu_last_node)
             if self.logger.isEnabledFor(logging.DEBUG):
                 print(f"cache_finished_req of req {req.id}")
                 print(f"===============NPU PREFIX CAHCE of Instance[{self.instance_id}]=================")

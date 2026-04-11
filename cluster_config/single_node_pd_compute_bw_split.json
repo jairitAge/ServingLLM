@@ -25,13 +25,13 @@
                 },
                 {
                     "model_name": "meta-llama/Llama-3.1-8B",
-                    "hardware": "RTX5090",
+                    "hardware": "A6000",
                     "npu_mem": {
                         "mem_size": 40,
                         "mem_bw": 1500,
                         "mem_latency": 0
                     },
-                    "npu_num": 1,
+                    "npu_num": 2,
                     "npu_group": 1,
                     "pd_type": "decode"
                 }

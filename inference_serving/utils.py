@@ -136,12 +136,10 @@ def print_input_config(args):
     add("enable_attn_offloading", "Offload attention to PIM", _yn)
     add("enable_sub_batch_interleaving", "Sub-batch interleaving", _yn)
     add("enable_attn_prediction", "Realtime attention prediction", _yn)
+    add("enable_pd_balance",      "P/D load balance (init prefill routing)", _yn)
+    add("pd_balance_window_ns",   "PD balance time window (ns, 0=all)")
+    add("pd_balance_max_partition_requests", "PD balance max requests in partition (0=all)")
     add("prioritize_prefill",     "Prioritize prefill", _yn)
-    add(
-        "pd_low_ai_decode_threshold",
-        "PD low-AI decode threshold (FLOPs/byte)",
-        lambda x: "disabled" if x is None else str(x),
-    )
 
     add("link_bw",                "Link bandwidth (GB/s)")
     add("link_latency",           "Link latency (ns)")
