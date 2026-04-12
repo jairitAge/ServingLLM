@@ -1,4 +1,6 @@
 import re
+from collections import deque
+
 from .logger import get_logger
 
 class Controller():
@@ -11,29 +13,51 @@ class Controller():
 
 
     def read_wait(self, p):
-        out = [""]
-        while "Waiting" not in out[-1] and out[-1] != "Checking Non-Exited Systems ...\n":
+        """Read stdout until a line contains 'Waiting' (or the non-exit check line).
+
+        The simulator may print many lines per iteration (e.g. one line per NPU).  Storing
+        every line in a list caused RSS to grow linearly with simulation time; main.py only
+        needs the line immediately before the 'Waiting' line (see parse_output(out[-2])).
+        """
+        prev = ""
+        while True:
             line = p.stdout.readline()
-            # For debugging
-            # print(line, end='')
-            out.append(line)
-            p.stdout.flush()
-        return out
+            if not line:
+                self.logger.warning("read_wait: EOF before a Waiting line was seen")
+                return ["", prev, ""]
+            if "Waiting" in line or line == "Checking Non-Exited Systems ...\n":
+                # Same shape as before: out[-2] is the iteration line, out[-1] is Waiting
+                return ["", prev, line]
+            prev = line
 
     def check_end(self, p):
-        out = ["",""]
-        while out[-2] != "All Request Has Been Exited\n" and out[-2] != "ERROR: Some Requests Remain\n":
-            out.append(p.stdout.readline())
-            p.stdout.flush()
-        print(out[-4], end='')
-        print(out[-2], end='')
+        """Read until the penultimate line is the exit sentinel; avoid unbounded list growth."""
+        tail = deque(maxlen=8192)
+        exit_lines = ("All Request Has Been Exited\n", "ERROR: Some Requests Remain\n")
+        while True:
+            line = p.stdout.readline()
+            if not line:
+                break
+            tail.append(line)
+            if len(tail) >= 2 and tail[-2] in exit_lines:
+                break
+        out = ["", ""] + list(tail)
+        if len(out) >= 4:
+            print(out[-4], end="")
+        if len(out) >= 2:
+            print(out[-2], end="")
         return out
 
     def write_flush(self, p, input):
         # For debugging
         # print(input)
-        p.stdin.write(input+'\n')
-        p.stdin.flush()
+        try:
+            p.stdin.write(input + "\n")
+            p.stdin.flush()
+        except BrokenPipeError as e:
+            raise RuntimeError(
+                "Lost connection to ASTRA-Sim (stdin closed). The subprocess has likely exited."
+            ) from e
         return
 
     def parse_output(self, output):

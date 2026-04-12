@@ -2028,9 +2028,11 @@ def _load_perf_db_dict(hardware, model, tp):
     return perf_db
 
 def _load_attn_perf_db_dict(hardware, model, tp):
-    prefill_cache_key = (hardware, model, "prefill")
-    decode_cache_key = (hardware, model, "decode")
-    
+    # Must include tp: same (hardware, model) can appear with different tensor-parallel
+    # degrees (e.g. two instances on one node). Omitting tp caused wrong cache hits.
+    prefill_cache_key = (hardware, model, tp, "prefill")
+    decode_cache_key = (hardware, model, tp, "decode")
+
     if (prefill_cache_key in _attn_perf_db_cache) and decode_cache_key in _attn_perf_db_cache:
         return {"prefill": _attn_perf_db_cache[prefill_cache_key], "decode": _attn_perf_db_cache[decode_cache_key]}
     

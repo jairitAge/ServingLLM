@@ -1,9 +1,26 @@
 import os
+import signal
 import subprocess
 import argparse
 import json
 from time import time
 from collections import defaultdict
+
+
+def _format_subprocess_exit(p: subprocess.Popen) -> str:
+    """Human-readable status for a completed subprocess (handles signal exits)."""
+    rc = p.poll()
+    if rc is None:
+        return "still running"
+    if rc < 0:
+        sig = -rc
+        try:
+            name = signal.Signals(sig).name
+        except ValueError:
+            name = "?"
+        hint = " (segmentation fault — check workload/.et and rebuild ASTRA-Sim with debug)" if sig == 11 else ""
+        return f"returncode={rc} (killed by signal {sig}={name}){hint}"
+    return f"returncode={rc}"
 
 from inference_serving.scheduler import *
 from inference_serving.request import *
@@ -330,12 +347,29 @@ def main():
         args.append("--end-npu-ids="+end_npu_ids)
     if network_backend == 'ns3':
         args.append("--logical-topology-configuration="+astra_sim+"/inputs/logical_topology/logical_8nodes_1D.json")
-    p = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+    # Merge stderr into stdout so spdlog/cout ordering stays on one pipe (matches line-buffered expectations).
+    p = subprocess.Popen(
+        args,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        universal_newlines=True,
+    )
+
+    sim_aborted = False
 
     # ----------------------------------- Start simulation loop ------------------------------------
     # Starting simulation, one while loop processes one iteration
     while True:
         out = controller.read_wait(p)
+        # read_wait returns ["", iteration_line, waiting_line]; last element empty => EOF before "Waiting"
+        if not out[-1]:
+            logger.error(
+                "ASTRA-Sim closed stdout before a line containing 'Waiting'. Subprocess: %s",
+                _format_subprocess_exit(p),
+            )
+            sim_aborted = True
+            break
         out_dict = controller.parse_output(out[-2])
 
         if out_dict != None:
@@ -522,7 +556,10 @@ def main():
     minutes, seconds = divmod(remainder, 60)
 
     # check all scheduled requests in astra-sim are well done
-    controller.check_end(p)
+    if not sim_aborted:
+        controller.check_end(p)
+    else:
+        logger.error("Skipping ASTRA-Sim shutdown handshake because the simulator process ended early.")
 
     # calcuate prefix caching metrics
     total_requested_tokens = 0
@@ -556,7 +593,10 @@ def main():
             total_blend_hit_segments += info["hit_segments"]
     
     # This is total system's throughput
-    total_latency = current/FREQ
+    total_latency = current / FREQ
+    if sim_aborted:
+        print(bold(red("\n▶ Warning: simulation stopped early (ASTRA-Sim exited before completion).\n")))
+    _tp_den = total_latency if total_latency > 0 else float("nan")
     print(SINGLE_BAR)
     print(bold(cyan("▶ Simulation results...\n")))
     print(f"Total simulation time: {int(hours)}h {int(minutes)}m {seconds:.3f}s")
@@ -568,10 +608,10 @@ def main():
     print(f"Total latency (s):                                                  {total_latency:.3f}")
     print(f"Total input tokens:                                                 {total_prompt}")
     print(f"Total generated tokens:                                             {total_gen}")
-    print(f"Request throughput (req/s):                                         {req_cnt/total_latency:.2f}")
-    print(f"Average prompt throughput (tok/s):                                  {total_prompt/total_latency:.2f}")
-    print(f"Average generation throughput (tok/s):                              {total_gen/total_latency:.2f}")
-    print(f"Total token throughput (tok/s):                                     {(total_prompt + total_gen)/total_latency:.2f}")
+    print(f"Request throughput (req/s):                                         {req_cnt/_tp_den:.2f}")
+    print(f"Average prompt throughput (tok/s):                                  {total_prompt/_tp_den:.2f}")
+    print(f"Average generation throughput (tok/s):                              {total_gen/_tp_den:.2f}")
+    print(f"Total token throughput (tok/s):                                     {(total_prompt + total_gen)/_tp_den:.2f}")
     print(f"Throughput per {1/RATIO} sec: {throughput}")
     print(SINGLE_BAR)
     if enable_prefix_caching:
@@ -579,11 +619,20 @@ def main():
         print(SINGLE_BAR)
         print(f"Total requested prompt tokens:                                      {total_requested_tokens}")
         print(f"NPU prefix hit prompt tokens:                                       {total_npu_hit_tokens}")
-        print(f"NPU prefix hit ratio (%):                                           {(total_npu_hit_tokens/total_requested_tokens)*100:.2f}")
+        if total_requested_tokens > 0:
+            print(f"NPU prefix hit ratio (%):                                           {(total_npu_hit_tokens/total_requested_tokens)*100:.2f}")
+        else:
+            print(f"NPU prefix hit ratio (%):                                           n/a (no requested tokens)")
         if prefix_storage != "None":
             print(f"{prefix_storage} prefix hit prompt tokens:                                       {total_cpu_hit_tokens}")
-            print(f"{prefix_storage} prefix hit ratio (%):                                           {(total_cpu_hit_tokens/total_requested_tokens)*100:.2f}")
-        print(f"Total prefix hit ratio (%):                                         {((total_npu_hit_tokens+total_cpu_hit_tokens)/total_requested_tokens)*100:.2f}")
+            if total_requested_tokens > 0:
+                print(f"{prefix_storage} prefix hit ratio (%):                                           {(total_cpu_hit_tokens/total_requested_tokens)*100:.2f}")
+            else:
+                print(f"{prefix_storage} prefix hit ratio (%):                                           n/a (no requested tokens)")
+        if total_requested_tokens > 0:
+            print(f"Total prefix hit ratio (%):                                         {((total_npu_hit_tokens+total_cpu_hit_tokens)/total_requested_tokens)*100:.2f}")
+        else:
+            print(f"Total prefix hit ratio (%):                                         n/a (no requested tokens)")
         print(SINGLE_BAR)
     elif enable_cacheblend:
         print(magenta(center("CacheBlend Results")))
