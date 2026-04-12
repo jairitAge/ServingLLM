@@ -34,7 +34,7 @@
                             "mem_bw": 768,
                             "mem_latency": 0
                         },
-                    "npu_num": 1,
+                    "npu_num": 4,
                     "npu_group": 1,
                     "pd_type": "decode"
                 }

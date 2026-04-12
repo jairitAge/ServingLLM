@@ -1,4 +1,5 @@
 import os
+import shlex
 import signal
 import subprocess
 import argparse
@@ -21,6 +22,51 @@ def _format_subprocess_exit(p: subprocess.Popen) -> str:
         hint = " (segmentation fault — check workload/.et and rebuild ASTRA-Sim with debug)" if sig == 11 else ""
         return f"returncode={rc} (killed by signal {sig}={name}){hint}"
     return f"returncode={rc}"
+
+
+def _log_astrasim_crash_diagnostics(
+    args: list,
+    astra_sim_dir: str,
+    p: subprocess.Popen,
+    logger,
+    *,
+    tail_lines: int = 40,
+) -> None:
+    """Print reproducible command, pipe tail, and spdlog file tail after ASTRA-Sim dies."""
+    quoted = " \\\n  ".join(shlex.quote(a) for a in args)
+    logger.error("Reproduce (copy-paste; add gdb --args before binary if needed):\n%s", quoted)
+
+    remainder = ""
+    try:
+        if p.stdout is not None:
+            remainder = p.stdout.read(262144)
+    except Exception as ex:
+        logger.error("Could not read remaining subprocess stdout: %s", ex)
+    if remainder and remainder.strip():
+        tail = remainder[-8192:] if len(remainder) > 8192 else remainder
+        logger.error(
+            "Trailing subprocess stdout/stderr (last %d bytes of up to 256KiB read):\n%s",
+            len(tail),
+            tail,
+        )
+
+    log_path = os.path.join(astra_sim_dir, "log", "log.log")
+    if os.path.isfile(log_path):
+        try:
+            with open(log_path, "r", errors="replace") as lf:
+                lines = lf.readlines()
+            blob = "".join(lines[-tail_lines:])
+            logger.error("Last %d lines of %s:\n%s", tail_lines, log_path, blob.rstrip())
+        except OSError as ex:
+            logger.error("Could not read %s: %s", log_path, ex)
+    else:
+        logger.error("ASTRA-Sim log not found at %s (check cwd is project root).", log_path)
+
+    logger.error(
+        "Core dump hint: `ulimit -c unlimited` then re-run; then `gdb %s core` and `bt`.",
+        shlex.quote(args[0]),
+    )
+
 
 from inference_serving.scheduler import *
 from inference_serving.request import *
@@ -79,7 +125,12 @@ def main():
     parser.add_argument('--output', type=str, help='output path', default=None)
     parser.add_argument('--gen', action='store_false', default=True, help='skip initiation phase')
     parser.add_argument('--num-req', type=int, help='number of requests to use', default=100)
-    parser.add_argument('--log-interval', type=float, help='interval to log throughput (sec)', default=0.5)
+    parser.add_argument(
+        '--log-interval',
+        type=float,
+        help='min wall-clock seconds between throughput/instance progress prints; 0 disables',
+        default=0.5,
+    )
     parser.add_argument('--log-level', type=str, choices=['WARNING', 'INFO', 'DEBUG'], help='log level to use', default='WARNING')
     parser.add_argument('--network-backend', type=str, choices=['analytical', 'ns3'], help='network backend to use', default='analytical')
 
@@ -319,10 +370,16 @@ def main():
     throughput = []
     prompt_th = 0    # Avg Prompt Throguhput per Sec
     gen_th = 0       # Avg Generation Throughput per Sec
-    last_log = 0    # last logged time
+    last_log = 0    # cycle anchor for throughput window (sim time)
+    last_progress_wall = time()  # wall clock: rate-limit progress prints
     FREQ = 1000_000_000 # 1 GHz (1e9 Hz)
-    INTERVAL = log_interval*FREQ
-    RATIO = FREQ//INTERVAL
+    if log_interval and log_interval > 0:
+        INTERVAL = log_interval * FREQ
+        RATIO = FREQ // INTERVAL
+    else:
+        # Never hit `current > last_log + INTERVAL`; avoids divide-by-zero for RATIO.
+        INTERVAL = float("inf")
+        RATIO = 1
     total_prompt = 0
     total_gen = 0
     total_latency = 0
@@ -368,6 +425,7 @@ def main():
                 "ASTRA-Sim closed stdout before a line containing 'Waiting'. Subprocess: %s",
                 _format_subprocess_exit(p),
             )
+            _log_astrasim_crash_diagnostics(args, astra_sim, p, logger)
             sim_aborted = True
             break
         out_dict = controller.parse_output(out[-2])
@@ -423,97 +481,104 @@ def main():
             workload = get_workload(new_req, instance["hardware"], instance_id)
             controller.write_flush(p, workload)
 
-        # check time to store throughput
-        if current > last_log + INTERVAL:
-            # store the prompt
-            throughput.append((prompt_th*RATIO, gen_th*RATIO))
-            last_log += INTERVAL
-            log_time_str = f"[{last_log / FREQ:.1f}s]"
-            log_time_len = len(log_time_str)
-            log_indent = ' ' * log_time_len + '  '
-            tree_indent = '├─'
-            print(
-                    log_time_str,
-                    blue(f"Avg prompt throughput: {prompt_th * RATIO:.1f} tokens/s,"),
-                    blue(f"Avg generation throughput: {gen_th * RATIO:.1f} tokens/s"),
-                    end="\n"
-                )
-            prompt_th = 0
-            gen_th = 0
+        # Progress print: rate-limit by *wall-clock* so fast-forward sim cannot emit dozens of blocks
+        # per real second. Throughput uses sim-time elapsed since last print (last_log -> current).
+        if log_interval and log_interval > 0:
+            now_wall = time()
+            if now_wall - last_progress_wall >= log_interval:
+                delta_cycles = current - last_log
+                delta_sim_s = max(delta_cycles / FREQ, 1e-12)
+                pr_rate = prompt_th / delta_sim_s
+                gr_rate = gen_th / delta_sim_s
+                throughput.append((pr_rate, gr_rate))
+                log_time_str = f"[{current / FREQ:.1f}s]"
+                last_log = current
+                last_progress_wall = now_wall
+                log_time_len = len(log_time_str)
+                log_indent = ' ' * log_time_len + '  '
+                tree_indent = '├─'
+                print(
+                        log_time_str,
+                        blue(f"Avg prompt throughput: {pr_rate:.1f} tokens/s,"),
+                        blue(f"Avg generation throughput: {gr_rate:.1f} tokens/s"),
+                        end="\n"
+                    )
+                prompt_th = 0
+                gen_th = 0
 
-            ######### Per Instance Metrics #########
+                ######### Per Instance Metrics #########
 
-            for inst_id in range(num_instances):
-                running_reqs = sum([len(batch.requests) for batch in schedulers[inst_id].inflight] + [len([req for req in schedulers[inst_id].request if req.arrival <= current])])
+                for inst_id in range(num_instances):
+                    running_reqs = sum([len(batch.requests) for batch in schedulers[inst_id].inflight] + [len([req for req in schedulers[inst_id].request if req.arrival <= current])])
+                    
+                    mem = schedulers[inst_id].memory
+                    npu_used_mb = mem.npu_used / MB_TO_BYTE
+                    npu_cap_mb = mem.npu_mem / MB_TO_BYTE if mem.npu_mem else 0.0
+                    npu_util = (mem.npu_used / mem.npu_mem * 100.0) if mem.npu_mem else 0.0
                 
-                mem = schedulers[inst_id].memory
-                npu_used_mb = mem.npu_used / MB_TO_BYTE
-                npu_cap_mb = mem.npu_mem / MB_TO_BYTE if mem.npu_mem else 0.0
-                npu_util = (mem.npu_used / mem.npu_mem * 100.0) if mem.npu_mem else 0.0
-            
-                print(f"{log_indent+tree_indent}Running Instance[{inst_id}]: {running_reqs} reqs,", end=' ')
-                print(f"Total # {schedulers[inst_id].npu_num} NPUs, Each NPU Memory Usage {npu_used_mb:.2f} MB ({npu_util:.3f} % Used)", end='')
-                if enable_prefix_caching:
-                    schedulers[inst_id].memory.npu_prefix_cache.print_prefix_info()
-                print()
-            
-            ######### Per Node Metrics #########
-            if node2inst_mapping:
-                num_nodes = len(node2inst_mapping)
-                for i, (node_id, inst_ids) in enumerate(node2inst_mapping.items()):
-                    node_cpu_usage = 0
-                    if enable_prefix_sharing and prefix_storage == "CPU":
-                        node_cpu_usage = (prefix_pools[node_id].total_size() * 131072)
-                    else:
-                        inst_usage = []
-                        for inst_id in inst_ids:
-                            inst_cpu_usage = schedulers[inst_id].memory.cpu_used
-                            node_cpu_usage += inst_cpu_usage
-                            inst_usage.append(inst_cpu_usage)
+                    print(f"{log_indent+tree_indent}Running Instance[{inst_id}]: {running_reqs} reqs,", end=' ')
+                    print(f"Total # {schedulers[inst_id].npu_num} NPUs, Each NPU Memory Usage {npu_used_mb:.2f} MB ({npu_util:.3f} % Used)", end='')
+                    if enable_prefix_caching:
+                        schedulers[inst_id].memory.npu_prefix_cache.print_prefix_info()
+                    print()
+                
+                ######### Per Node Metrics #########
+                if node2inst_mapping:
+                    num_nodes = len(node2inst_mapping)
+                    for i, (node_id, inst_ids) in enumerate(node2inst_mapping.items()):
+                        node_cpu_usage = 0
+                        if enable_prefix_sharing and prefix_storage == "CPU":
+                            node_cpu_usage = (prefix_pools[node_id].total_size() * 131072)
+                        else:
+                            inst_usage = []
+                            for inst_id in inst_ids:
+                                inst_cpu_usage = schedulers[inst_id].memory.cpu_used
+                                node_cpu_usage += inst_cpu_usage
+                                inst_usage.append(inst_cpu_usage)
 
-                    cpu_util = (node_cpu_usage / (cpu_mem_size[node_id]*GB_TO_BYTE)) * 100
-                    if prefix_storage != "CXL" and not power_modeling and i == num_nodes - 1:
-                        tree_indent = '└─'
-                    print(f"{log_indent+tree_indent}Node[{node_id}]: Total CPU Memory Usage {node_cpu_usage/MB_TO_BYTE:.2f} MB, {cpu_util:.3f} % Used ", end='')
-                    if enable_prefix_caching and enable_prefix_sharing and prefix_storage == "CPU":
-                        prefix_pools[node_id].print_prefix_info()
-
-                    if (enable_prefix_sharing and prefix_storage == "CPU") or (len(inst_ids) == 1):
-                        print()
-                    else:
-                        for i, inst_cpu_usage in enumerate(inst_usage):
-                            if i == 0:
-                                print("(", end='')
-                            inst_cpu_util = (inst_cpu_usage / node_cpu_usage)*100 if node_cpu_usage else 0
-                            print(f"Instance[{inst_ids[i]}]: {inst_cpu_util:.2f} %", end='')
-                            if i == len(inst_usage) - 1:
-                                print(")", end='')
-                            else:
-                                print(", ", end='')
-                        print()
-
-            ######### Per CXL Metrics #########
-            if prefix_storage == "CXL":
-                if enable_prefix_sharing:
-                    num_prefix_pool = len(prefix_pools)
-                    for i, cxl_id, cxl_pool in enumerate(prefix_pools):
-                        cxl_usage = (cxl_pool.total_size() * 131072)
-                        cxl_util = cxl_usage / cxl_pool.capacity
-                        if not power_modeling and i == num_prefix_pool - 1:
+                        cpu_util = (node_cpu_usage / (cpu_mem_size[node_id]*GB_TO_BYTE)) * 100
+                        if prefix_storage != "CXL" and not power_modeling and i == num_nodes - 1:
                             tree_indent = '└─'
-                        print(f"{log_indent+tree_indent}CXL[{cxl_id}]: Total CXL Device Memory Usage {cxl_usage/MB_TO_BYTE:.2f}MB, {cxl_util:.3f} % Used")
-                else:
-                    # else only one instance could explictly use CXL
-                    inst_id = 0
-                    cxl_usage = (schedulers[inst_id].memory.second_tier_prefix_cache.total_size() * 131072)
-                    cxl_util = cxl_usage / schedulers[inst_id].memory.second_tier_prefix_cache.capacity
-                    if not power_modeling:
-                        tree_indent = '└─'
-                    print(f"{log_indent+tree_indent}CXL[0]: Total CXL Device Memory Usage {cxl_usage / MB_TO_BYTE:.2f} MB, {cxl_util:.3f} % Used")
+                        print(f"{log_indent+tree_indent}Node[{node_id}]: Total CPU Memory Usage {node_cpu_usage/MB_TO_BYTE:.2f} MB, {cpu_util:.3f} % Used ", end='')
+                        if enable_prefix_caching and enable_prefix_sharing and prefix_storage == "CPU":
+                            prefix_pools[node_id].print_prefix_info()
 
-            if power_modeling:
-                tree_indent = '└─'
-                print(f"{log_indent+tree_indent}Avg power consumption: {power_model.get_current_power(current)} W")
+                        if (enable_prefix_sharing and prefix_storage == "CPU") or (len(inst_ids) == 1):
+                            print()
+                        else:
+                            for i, inst_cpu_usage in enumerate(inst_usage):
+                                if i == 0:
+                                    print("(", end='')
+                                inst_cpu_util = (inst_cpu_usage / node_cpu_usage)*100 if node_cpu_usage else 0
+                                print(f"Instance[{inst_ids[i]}]: {inst_cpu_util:.2f} %", end='')
+                                if i == len(inst_usage) - 1:
+                                    print(")", end='')
+                                else:
+                                    print(", ", end='')
+                            print()
+
+                ######### Per CXL Metrics #########
+                if prefix_storage == "CXL":
+                    if enable_prefix_sharing:
+                        num_prefix_pool = len(prefix_pools)
+                        for i, cxl_id, cxl_pool in enumerate(prefix_pools):
+                            cxl_usage = (cxl_pool.total_size() * 131072)
+                            cxl_util = cxl_usage / cxl_pool.capacity
+                            if not power_modeling and i == num_prefix_pool - 1:
+                                tree_indent = '└─'
+                            print(f"{log_indent+tree_indent}CXL[{cxl_id}]: Total CXL Device Memory Usage {cxl_usage/MB_TO_BYTE:.2f}MB, {cxl_util:.3f} % Used")
+                    else:
+                        # else only one instance could explictly use CXL
+                        inst_id = 0
+                        cxl_usage = (schedulers[inst_id].memory.second_tier_prefix_cache.total_size() * 131072)
+                        cxl_util = cxl_usage / schedulers[inst_id].memory.second_tier_prefix_cache.capacity
+                        if not power_modeling:
+                            tree_indent = '└─'
+                        print(f"{log_indent+tree_indent}CXL[0]: Total CXL Device Memory Usage {cxl_usage / MB_TO_BYTE:.2f} MB, {cxl_util:.3f} % Used")
+
+                if power_modeling:
+                    tree_indent = '└─'
+                    print(f"{log_indent+tree_indent}Avg power consumption: {power_model.get_current_power(current)} W")
 
         # check if all requests are done for current instance
         if (instance_id not in decode_instance or is_prefill_done) and instance_id not in done_instance and schedulers[instance_id].is_request_empty():
@@ -612,7 +677,8 @@ def main():
     print(f"Average prompt throughput (tok/s):                                  {total_prompt/_tp_den:.2f}")
     print(f"Average generation throughput (tok/s):                              {total_gen/_tp_den:.2f}")
     print(f"Total token throughput (tok/s):                                     {(total_prompt + total_gen)/_tp_den:.2f}")
-    print(f"Throughput per {1/RATIO} sec: {throughput}")
+    if log_interval and log_interval > 0 and throughput:
+        print(f"Throughput samples (~every {log_interval}s wall-clock): {throughput}")
     print(SINGLE_BAR)
     if enable_prefix_caching:
         print(magenta(center("Prefix Caching Results")))

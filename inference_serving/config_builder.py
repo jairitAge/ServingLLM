@@ -413,6 +413,12 @@ def _create_network_config(netwok_config_path, npu_nums, npu_group, num_instance
     else:
         npus_per_group = npu_nums//npu_group
 
+    # Integer division above can make npus_per_group * npu_group < npu_nums (e.g. 4//3 -> [1,3]=3 devices).
+    # Topology must expose exactly npu_nums devices (NPU ids 0 .. npu_nums-1).
+    if npu_group > 1 and npus_per_group * npu_group != npu_nums:
+        npus_per_group = 1
+        npu_group = npu_nums
+
     topology_data = {
         "topology": FlowStyleList(["FullyConnected"] * 2 if npu_group > 1 else ["FullyConnected"]),
         "npus_count": FlowStyleList([npus_per_group, npu_group] if npu_group > 1 else [npus_per_group]),

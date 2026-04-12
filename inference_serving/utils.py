@@ -144,7 +144,7 @@ def print_input_config(args):
     add("link_bw",                "Link bandwidth (GB/s)")
     add("link_latency",           "Link latency (ns)")
     add("network_backend",        "Network backend", _na)
-    add("log_interval",           "Log interval (s)")
+    add("log_interval",           "Progress log min interval (wall-clock s)")
     add("log_level",              "Log level", _na)
 
     title = "Input configuration"
