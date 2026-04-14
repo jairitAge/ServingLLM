@@ -19,8 +19,8 @@ _GBPS_TO_BPS = 1e9
 
 # Default peak dense FP16 tensor TFLOPS (order-of-magnitude; override via cluster JSON or ctx)
 _DEFAULT_PEAK_TFLOPS_FP16: dict[str, float] = {
-    "H100": 900.0,
-    "A6000": 75.0,
+    "H100": 1600.0,
+    "A6000": 216.0,
     "A100": 312.0,
     "L40S": 180.0,
     "TPU": 200.0,

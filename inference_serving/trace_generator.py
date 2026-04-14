@@ -53,9 +53,10 @@ def generate_trace(batch, hardware, npu_num, npu_group, pd_type=None, node_id=0,
     output_path = f"inputs/trace/{hardware}/{batch.model}/instance{instance_id}_batch{batch.batch_id}.txt"
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
-    # make trace
-    if 'num_local_experts' in config: # MoE model
-        gate = GateRouter(node_id, instance_id, config.get('num_local_experts', 1),
+    # make trace (dense configs may include "num_local_experts": null)
+    _nle = config.get("num_local_experts")
+    if isinstance(_nle, int) and _nle > 0:  # MoE model
+        gate = GateRouter(node_id, instance_id, _nle,
                 num_experts_per_tok=config.get('num_experts_per_tok', 1),
                 routing_policy=expert_routing_policy,
                 seed=42)

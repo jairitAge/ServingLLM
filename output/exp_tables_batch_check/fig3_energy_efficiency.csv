@@ -1,0 +1,17 @@
+model,max_batch,setup,energy_eff_tflops_per_w
+Qwen/Qwen2.5-7B-Instruct,1,gpu_pnm,0.021892447641180757
+Qwen/Qwen2.5-7B-Instruct,1,gpu_pnm_pd_balance,0.019896671019008
+Qwen/Qwen2.5-7B-Instruct,2,gpu_pnm,0.022514654047824843
+Qwen/Qwen2.5-7B-Instruct,2,gpu_pnm_pd_balance,0.023791903610048494
+Qwen/Qwen2.5-7B-Instruct,4,gpu_pnm,0.02256215331796793
+Qwen/Qwen2.5-7B-Instruct,4,gpu_pnm_pd_balance,0.02467003615390265
+Qwen/Qwen2.5-7B-Instruct,8,gpu_pnm,0.02256215331796793
+Qwen/Qwen2.5-7B-Instruct,8,gpu_pnm_pd_balance,0.02467003615390265
+meta-llama/Llama-3.1-8B,1,gpu_pnm,0.02109507247438953
+meta-llama/Llama-3.1-8B,1,gpu_pnm_pd_balance,0.01871619199634892
+meta-llama/Llama-3.1-8B,2,gpu_pnm,0.0220858390876681
+meta-llama/Llama-3.1-8B,2,gpu_pnm_pd_balance,0.023512216195413337
+meta-llama/Llama-3.1-8B,4,gpu_pnm,0.02219442236735182
+meta-llama/Llama-3.1-8B,4,gpu_pnm_pd_balance,0.024561183403260935
+meta-llama/Llama-3.1-8B,8,gpu_pnm,0.02219442236735182
+meta-llama/Llama-3.1-8B,8,gpu_pnm_pd_balance,0.024561183403260935

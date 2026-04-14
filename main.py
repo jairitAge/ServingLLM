@@ -68,6 +68,80 @@ def _log_astrasim_crash_diagnostics(
     )
 
 
+def _warn_if_decode_tp_needs_fresh_analytical_build(
+    logger,
+    astra_sim_dir: str,
+    binary_path: str,
+    instances: list,
+    decode_instance: list,
+    network_backend: str,
+) -> None:
+    """Decode TP>1 + analytical relies on patched ASTRA-Sim (Workload + analytical main.cc)."""
+    if network_backend != "analytical" or not decode_instance:
+        return
+    if not any(instances[i]["npu_num"] > 1 for i in decode_instance):
+        return
+    src_paths = [
+        os.path.join(astra_sim_dir, "astra-sim", "workload", "Workload.cc"),
+        os.path.join(
+            astra_sim_dir,
+            "astra-sim",
+            "network_frontend",
+            "analytical",
+            "congestion_unaware",
+            "main.cc",
+        ),
+    ]
+    try:
+        bin_mtime = os.stat(binary_path).st_mtime
+    except OSError:
+        logger.warning(
+            "未找到 Analytical 可执行文件（decode TP>1 必需）：%s\n"
+            "请编译：bash %s/build/astra_analytical/build.sh -t congestion_unaware",
+            binary_path,
+            astra_sim_dir,
+        )
+        return
+    latest_src = 0.0
+    for p in src_paths:
+        try:
+            latest_src = max(latest_src, os.stat(p).st_mtime)
+        except OSError:
+            pass
+    if latest_src > bin_mtime:
+        build_sh = os.path.join(astra_sim_dir, "build", "astra_analytical", "build.sh")
+        logger.warning(
+            "当前集群 decode 使用 TP>1，但 AnalyticalAstra 的修改时间早于 %s / congestion_unaware/main.cc；"
+            "未重新编译时 decode 常会卡住（请求数不降、吞吐为 0）。\n"
+            "请在本机执行：bash %s -t congestion_unaware",
+            os.path.basename(src_paths[0]),
+            build_sh,
+        )
+
+
+def _write_comm_group_config(
+    astra_sim_dir: str,
+    instances: list,
+    inst2npu_mapping: dict,
+) -> str:
+    """Build communicator groups for TP>1 compute ranks and return config path."""
+    groups = []
+    for inst in instances:
+        npu_num = int(inst["npu_num"])
+        if npu_num <= 1:
+            continue
+        start_npu = int(inst2npu_mapping[int(inst["instance_id"])])
+        groups.append(list(range(start_npu, start_npu + npu_num)))
+
+    if not groups:
+        return "empty"
+
+    comm_group_path = os.path.join(astra_sim_dir, "inputs", "system", "comm_group.json")
+    with open(comm_group_path, "w", encoding="utf-8") as f:
+        json.dump(groups, f, ensure_ascii=False, indent=2)
+    return comm_group_path
+
+
 from inference_serving.scheduler import *
 from inference_serving.request import *
 from inference_serving.utils import *
@@ -214,6 +288,10 @@ def main():
         open(os.path.join(output_dir, "trace.txt"), "w").close()
     else:
         raise NotImplementedError("Only analytical and ns3 network backend are supported")
+    _warn_if_decode_tp_needs_fresh_analytical_build(
+        logger, astra_sim, binary, instances, decode_instance, network_backend
+    )
+    comm_group = _write_comm_group_config(astra_sim, instances, inst2npu_mapping)
     memory=os.path.join(astra_sim, 'inputs/memory/memory_expansion.json')
     system=os.path.join(astra_sim, "inputs/system/system.json")
     # ------------------------------------- Prepare simulation -------------------------------------
@@ -352,7 +430,7 @@ def main():
         # Manually adding request
         for i in range(16):      # seq_len, end_len, arrival_time, instance_id
             for sched in schedulers:
-                sched.add_reqeust([i, sched.model, 64, 128, 0, i % num_instances])
+                sched.add_request([i, sched.model, 64, 128, 0, i % num_instances])
 
     # Simulator start
     current = 0 # current tick of the system
@@ -371,7 +449,8 @@ def main():
     prompt_th = 0    # Avg Prompt Throguhput per Sec
     gen_th = 0       # Avg Generation Throughput per Sec
     last_log = 0    # cycle anchor for throughput window (sim time)
-    last_progress_wall = time()  # wall clock: rate-limit progress prints
+    run_start_wall = time()
+    last_progress_wall = run_start_wall  # wall clock: rate-limit progress prints
     FREQ = 1000_000_000 # 1 GHz (1e9 Hz)
     if log_interval and log_interval > 0:
         INTERVAL = log_interval * FREQ
@@ -398,6 +477,8 @@ def main():
     workload = get_workload(None, None, event=True)
     # run subprocess
     args = [binary, "--workload-configuration="+workload, "--system-configuration="+system, "--network-configuration="+network, "--memory-configuration="+memory]
+    if comm_group != "empty":
+        args.append("--comm-group-configuration="+comm_group)
     if start_npu_ids != "":
         args.append("--start-npu-ids="+start_npu_ids)
     if end_npu_ids != "":
@@ -491,7 +572,7 @@ def main():
                 pr_rate = prompt_th / delta_sim_s
                 gr_rate = gen_th / delta_sim_s
                 throughput.append((pr_rate, gr_rate))
-                log_time_str = f"[{current / FREQ:.1f}s]"
+                log_time_str = f"[sim {current / FREQ:.1f}s | wall +{now_wall - run_start_wall:.1f}s]"
                 last_log = current
                 last_progress_wall = now_wall
                 log_time_len = len(log_time_str)

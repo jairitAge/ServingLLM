@@ -43,7 +43,9 @@ class MemoryModel():
         self.group = self.n_head // self.kv_head  # group size
         self.kv_dim = self.n_embd // self.group   # equivalent to: kv_head * (n_embd // n_head)
         self.vocab_size = self.config['vocab_size']
-        self.is_moe = True if 'num_local_experts' in self.config else False
+        # MoE models set num_local_experts to a positive int; dense configs may omit the key or use null.
+        _nle = self.config.get("num_local_experts")
+        self.is_moe = isinstance(_nle, int) and _nle > 0
 
         self.logger = get_logger(self.__class__, node_id=node_id, instance_id=instance_id)
 
@@ -702,8 +704,13 @@ def calculate_sizes(model, layer_name, length, kv_len=None, pim=False, tp=1, fp=
     kv_head = config.get("num_key_value_heads", n_head)  # fallback to n_head if not defined
     group = n_head // kv_head  # group size for GQA
     kv_dim = n_embd // group   # = kv_head * head_dim
-    ffn_dim = config.get("intermediate_size", config.get("ffn_dim"))  # ffn_dim or intermediate_size
-    num_local_experts = config.get("num_local_experts", 1)
+    # HF configs use intermediate_size; missing configs would leave None and break FFN sizing.
+    ffn_dim = config.get("intermediate_size", config.get("ffn_dim"))
+    if ffn_dim is None:
+        ffn_dim = 4 * n_embd
+    _nle_cfg = config.get("num_local_experts")
+    # JSON may set "num_local_experts": null for dense models; .get(..., 1) would still return None.
+    num_local_experts = _nle_cfg if isinstance(_nle_cfg, int) and _nle_cfg > 0 else 1
 
     # Tensor parallel degree (also used as EP degree for experts)
     tp = max(int(tp), 1)

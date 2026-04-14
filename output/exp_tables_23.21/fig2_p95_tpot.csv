@@ -1,0 +1,7 @@
+model,max_batch,setup,p95_tpot_ms
+meta-llama/Llama-3.1-8B,8,gpu_pnm,54.35
+meta-llama/Llama-3.1-8B,8,gpu_pnm_pd_balance,54.35
+meta-llama/Llama-3.1-8B,16,gpu_pnm,4.59
+meta-llama/Llama-3.1-8B,16,gpu_pnm_pd_balance,4.59
+meta-llama/Llama-3.1-8B,32,gpu_pnm,4.35
+meta-llama/Llama-3.1-8B,32,gpu_pnm_pd_balance,4.35

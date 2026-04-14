@@ -1,0 +1,7 @@
+model,max_batch,setup,p95_ttft_ms,p95_tpot_ms,total_latency_s,total_energy_kj,energy_eff_tflops_per_w
+meta-llama/Llama-3.1-8B,8,gpu_pnm,20.51,54.35,13.233,20.78,0.03457717236133821
+meta-llama/Llama-3.1-8B,8,gpu_pnm_pd_balance,20.51,54.35,13.233,20.78,0.03457717236133821
+meta-llama/Llama-3.1-8B,16,gpu_pnm,20.5,4.59,11.02,17.47,0.041128428258077165
+meta-llama/Llama-3.1-8B,16,gpu_pnm_pd_balance,20.5,4.59,11.02,17.47,0.041128428258077165
+meta-llama/Llama-3.1-8B,32,gpu_pnm,20.51,4.35,11.021,17.47,0.041128428258077165
+meta-llama/Llama-3.1-8B,32,gpu_pnm_pd_balance,20.51,4.35,11.021,17.47,0.041128428258077165

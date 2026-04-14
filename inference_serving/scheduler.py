@@ -803,7 +803,7 @@ class Scheduler:
     
     # add decode request to decode instance from prefill instnace
     def add_decode(self, req):
-        self.request.append(req)
+        self.request = self._merge_by_arrival_id([req], self.request)
         # With prefix caching, KV bytes are charged when radix blocks are stored
         # (apply_kv_cache_events in cache_unfinished_req). A bulk allocate here
         # double-counts the same KV and leaves npu_used non-zero after free_prefix_cache.
@@ -854,9 +854,11 @@ class Scheduler:
         if ttft_values:
             mean = np.mean(ttft_values) / 1000_000
             median = np.median(ttft_values) / 1000_000
+            p95 = np.percentile(ttft_values, 95) / 1000_000
             p99 = np.percentile(ttft_values, 99) / 1000_000
             print(f"Mean TTFT (ms):                                                     {mean:.2f}")
             print(f"Median TTFT (ms):                                                   {median:.2f}")
+            print(f"P95 TTFT (ms):                                                      {p95:.2f}")
             print(f"P99 TTFT (ms):                                                      {p99:.2f}")
         else:
             print("No TTFT data available")
@@ -865,9 +867,11 @@ class Scheduler:
         if tpot_values:
             mean = np.mean(tpot_values) / 1000_000
             median = np.median(tpot_values) / 1000_000
+            p95 = np.percentile(tpot_values, 95) / 1000_000
             p99 = np.percentile(tpot_values, 99) / 1000_000
             print(f"Mean TPOT (ms):                                                     {mean:.2f}")
             print(f"Median TPOT (ms):                                                   {median:.2f}")
+            print(f"P95 TPOT (ms):                                                      {p95:.2f}")
             print(f"P99 TPOT (ms):                                                      {p99:.2f}")
         else:
             print("No TPOT data available")
@@ -876,9 +880,11 @@ class Scheduler:
         if itl_values:
             mean = np.mean(itl_values) / 1000_000
             median = np.median(itl_values) / 1000_000
+            p95 = np.percentile(itl_values, 95) / 1000_000
             p99 = np.percentile(itl_values, 99) / 1000_000
             print(f"Mean ITL (ms):                                                      {mean:.2f}")
             print(f"Median ITL (ms):                                                    {median:.2f}")
+            print(f"P95 ITL (ms):                                                       {p95:.2f}")
             print(f"P99 ITL (ms):                                                       {p99:.2f}")
         else:
             print("No ITL data available")

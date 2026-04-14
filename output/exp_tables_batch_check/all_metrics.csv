@@ -1,0 +1,17 @@
+model,max_batch,setup,p95_ttft_ms,p95_tpot_ms,total_latency_s,total_energy_kj,energy_eff_tflops_per_w
+Qwen/Qwen2.5-7B-Instruct,1,gpu_pnm,5.4,5.12,9.213,9.77,0.021892447641180757
+Qwen/Qwen2.5-7B-Instruct,1,gpu_pnm_pd_balance,5.42,921.65,10.676,10.75,0.019896671019008
+Qwen/Qwen2.5-7B-Instruct,2,gpu_pnm,5.38,2.83,9.191,9.5,0.022514654047824843
+Qwen/Qwen2.5-7B-Instruct,2,gpu_pnm_pd_balance,5.52,27.02,9.197,8.99,0.023791903610048494
+Qwen/Qwen2.5-7B-Instruct,4,gpu_pnm,5.37,2.81,9.182,9.48,0.02256215331796793
+Qwen/Qwen2.5-7B-Instruct,4,gpu_pnm_pd_balance,5.31,27.38,9.182,8.67,0.02467003615390265
+Qwen/Qwen2.5-7B-Instruct,8,gpu_pnm,5.37,2.81,9.182,9.48,0.02256215331796793
+Qwen/Qwen2.5-7B-Instruct,8,gpu_pnm_pd_balance,5.31,27.38,9.182,8.67,0.02467003615390265
+meta-llama/Llama-3.1-8B,1,gpu_pnm,7.36,8.19,9.245,10.7,0.02109507247438953
+meta-llama/Llama-3.1-8B,1,gpu_pnm_pd_balance,7.3,929.0,11.286,12.06,0.01871619199634892
+meta-llama/Llama-3.1-8B,2,gpu_pnm,7.36,4.11,9.214,10.22,0.0220858390876681
+meta-llama/Llama-3.1-8B,2,gpu_pnm_pd_balance,7.34,27.87,9.221,9.6,0.023512216195413337
+meta-llama/Llama-3.1-8B,4,gpu_pnm,7.32,3.97,9.198,10.17,0.02219442236735182
+meta-llama/Llama-3.1-8B,4,gpu_pnm_pd_balance,7.3,28.24,9.196,9.19,0.024561183403260935
+meta-llama/Llama-3.1-8B,8,gpu_pnm,7.32,3.97,9.198,10.17,0.02219442236735182
+meta-llama/Llama-3.1-8B,8,gpu_pnm_pd_balance,7.3,28.24,9.196,9.19,0.024561183403260935
